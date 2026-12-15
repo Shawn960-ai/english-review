@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>國中英文 2 上｜Unit 5–6 ＋ 節慶與漫畫 超大題庫互動複習中心</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-hover: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --green: #22c55e;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100dvh;
+      background: radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.15), transparent 42%),
+                  radial-gradient(circle at 82% 12%, rgba(167, 139, 250, 0.14), transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 24px);
+    }
+    .container { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .header h1 { margin: 0; font-size: clamp(1.35rem, 3.2vw, 1.85rem); font-weight: 900; }
+    .header p { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .stats-pill {
+      background: var(--surface); border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 700; display: flex; gap: 12px;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 16px; backdrop-filter: blur(14px);
+    }
+    .unit-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .unit-bar-title { font-size: 0.92rem; font-weight: 800; color: var(--amber); }
+    .mini-btn {
+      background: var(--surface-hover); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .unit-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+    .unit-chip {
+      background: rgba(0, 0, 0, 0.28); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.15s;
+    }
+    .unit-chip.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .check-box {
+      width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted);
+      display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0;
+    }
+    .unit-chip.selected .check-box { background: var(--accent); border-color: var(--accent); color: #050608; }
+    .unit-meta { display: flex; flex-direction: column; }
+    .unit-name { font-size: 0.92rem; font-weight: 800; }
+    .unit-sub { font-size: 0.75rem; color: var(--muted); }
+    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .mode-tabs { grid-template-columns: 1fr; } }
+    .tab-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 12px; border-radius: 16px; font-size: 0.92rem; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .tab-btn.active { background: var(--accent); color: #050608; border-color: var(--accent); }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .study-card {
+      background: rgba(0, 0, 0, 0.28); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .study-card.mastered { border-color: rgba(34, 197, 94, 0.5); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag { font-size: 0.75rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .card-q { font-size: 1rem; font-weight: 800; line-height: 1.5; }
+    .card-a {
+      background: rgba(255, 255, 255, 0.05); border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 12px; padding: 12px; font-size: 0.9rem; line-height: 1.6; color: #e2e8f0; cursor: pointer;
+    }
+    .card-a.masked { color: transparent; text-shadow: 0 0 12px rgba(255, 255, 255, 0.45); position: relative; }
+    .card-a.masked::after {
+      content: "🙈 點擊揭曉重點答案"; position: absolute; inset: 0; display: flex;
+      align-items: center; justify-content: center; color: var(--amber); text-shadow: none; font-weight: 800; font-size: 0.85rem;
+    }
+    .quiz-box { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .quiz-question { font-size: 1.12rem; font-weight: 800; line-height: 1.65; }
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text);
+      padding: 12px 16px; border-radius: 14px; font-size: 0.95rem; text-align: left; cursor: pointer; line-height: 1.5;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--accent); }
+    .opt-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #86efac; font-weight: 800; }
+    .opt-btn.wrong { background: rgba(251, 113, 133, 0.2); border-color: var(--rose); color: #fda4af; }
+    .fill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fill-input {
+      flex: 1; min-width: 200px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 1rem; outline: none;
+    }
+    .primary-btn {
+      background: var(--accent); color: #050608; border: none; padding: 11px 20px;
+      border-radius: 12px; font-weight: 900; font-size: 0.92rem; cursor: pointer;
+    }
+    .feedback-box {
+      background: rgba(0, 0, 0, 0.32); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.6;
+    }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer; min-height: 54px;
+      display: flex; align-items: center; line-height: 1.45;
+    }
+    .match-item.selected { border-color: var(--amber); background: rgba(251, 191, 36, 0.18); }
+    .match-item.matched { border-color: var(--green); background: rgba(34, 197, 94, 0.16); color: #86efac; opacity: 0.65; pointer-events: none; }
+    .match-item.err { border-color: var(--rose); background: rgba(251, 113, 133, 0.22); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>🇬🇧 國中英文 2 上｜Unit 5–6 ＋ 節慶與漫畫複習中心</h1>
+        <p>每單元 80+ 題完整題庫 ・ 多單元複選 ・ 單字文法遮罩卡 ・ 刷題挑戰 ・ 配對遊戲</p>
+      </div>
+      <div class="stats-pill">
+        <span id="statCorrect">答對：0 題</span>
+        <span id="statAcc">正確率：0%</span>
+        <span id="statWrong">待練錯題：0</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="unit-bar-top">
+        <span class="unit-bar-title">📌 選擇複習單元（可複選，即時切換題庫範圍）</span>
+        <div class="btn-group">
+          <button class="mini-btn" onclick="selectAllUnits(true)">全選單元</button>
+          <button class="mini-btn" onclick="selectAllUnits(false)">只留 Unit 5</button>
+        </div>
+      </div>
+      <div class="unit-chips" id="unitChips"></div>
+    </section>
+
+    <nav class="mode-tabs">
+      <button class="tab-btn active" onclick="switchTab('cards', this)">🗂️ 重點整理＋遮罩自測卡</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">✍️ 選擇題／填充題刷題挑戰</button>
+      <button class="tab-btn" onclick="switchTab('match', this)">⚡ 單字句型配對／快問快答</button>
+    </nav>
+
+    <section id="view-cards" class="panel">
+      <div class="toolbar">
+        <div class="btn-group">
+          <button class="mini-btn" onclick="setAllMasked(true)">🙈 一鍵全部遮罩</button>
+          <button class="mini-btn" onclick="setAllMasked(false)">👀 顯示全部答案</button>
+        </div>
+        <span id="cardCountLabel" style="font-size:0.85rem;color:var(--muted)"></span>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <section id="view-quiz" class="panel" style="display:none">
+      <div class="toolbar">
+        <div class="btn-group">
+          <button class="mini-btn" onclick="setQuizFilter('all')">全部題目</button>
+          <button class="mini-btn" onclick="setQuizFilter('choice')">只練選擇題</button>
+          <button class="mini-btn" onclick="setQuizFilter('fill')">只練填充題</button>
+          <button class="mini-btn" onclick="setQuizFilter('wrong')">🔥 只練錯題</button>
+        </div>
+        <span id="quizProgressLabel" style="font-size:0.85rem;color:var(--amber);font-weight:800"></span>
+      </div>
+      <div class="quiz-box" id="quizBox"></div>
+    </section>
+
+    <section id="view-match" class="panel" style="display:none">
+      <div class="toolbar">
+        <div class="btn-group">
+          <button class="mini-btn" onclick="setGameSubMode('pair')">🔗 單字句型配對（6組一輪）</button>
+          <button class="mini-btn" onclick="setGameSubMode('blitz')">⏱️ 60秒快問快答</button>
+        </div>
+        <button class="mini-btn" onclick="initMatchOrBlitz()">🔄 換一組題目</button>
+      </div>
+      <div id="gameArea"></div>
+    </section>
+  </div>
+
+  <script>
+    const UNITS = [
+      { id: 'U5', title: 'Unit 5《How Do We Go to the Hotel?》', pages: 'p.91–112' },
+      { id: 'U6', title: 'Unit 6《I\'ll Take Two Pairs of Gloves》', pages: 'p.113–133' },
+      { id: 'EXT', title: 'Review 3 ＋ Halloween ＋ 綠野仙蹤', pages: 'p.134–149' }
+    ];
+
+    const STUDY_CARDS = [
+      // Unit 5
+      { id: 'c5_1', unit: 'U5', tag: '交通方式文法', q: '英文表達「搭乘某種交通工具」的兩種主要句型差別是什麼？', a: '1. 動詞用法（放句中當動詞）：take a bus / ride a bike / drive a car / walk to + 地點。\n2. 介系詞片語（放句尾修飾）：by bus / by metro / by train / on foot（注意：by 後面不加 a 或 the！）。' },
+      { id: 'c5_2', unit: 'U5', tag: '問路與指路', q: '如何用英文問「怎麼去某地」？常見指路介系詞怎麼搭配？', a: '• 問路：How do I/we get to + 地點?（註：get home / get there 不加 to）\n• 指路：Go straight (for two blocks). / Turn left/right on + 路名. / Turn left/right at + 地標或路口.\n• 位置：across from（在…對面）、between A and B、on the corner of A and B、on the left/right。' },
+      { id: 'c5_3', unit: 'U5', tag: '休閒活動片語', q: '「go + V-ing」從事戶外休閒活動的必考片語有哪些？', a: 'go biking（騎單車）、go mountain climbing（爬山）、go swimming（游泳）、go jogging（慢跑）、go sailing（玩帆船）、go shopping（購物）、go surfing（衝浪）、go sightseeing（觀光遊覽）。' },
+      { id: 'c5_4', unit: 'U5', tag: '美式 vs 英式英文', q: '課本 p.112 整理了哪些「美式英文 (US) vs. 英式英文 (UK)」對照？', a: '• 捷運：the metro (US) = the underground / the Tube (UK)\n• 一樓：the first floor (US) = the ground floor (UK)\n• 糖果：candy (US) = sweets (UK) ｜ 電視：television (US) = telly (UK)\n• 橡皮擦：eraser (US) = rubber (UK) ｜ 餅乾：cookie (US) = biscuit (UK)\n• 足球：soccer (US) = football (UK) ｜ 薯條：fries (US) = chips (UK)' },
+      // Unit 6
+      { id: 'c6_1', unit: 'U6', tag: '衣物與成雙名詞', q: '哪些衣物名詞通常以複數形出現，並用 a pair of / two pairs of 修飾？', a: 'shorts（短褲）、pants（長褲）、jeans（牛仔褲）、socks（襪子）、shoes（鞋子）、gloves（手套）、glasses（眼鏡）。\n例：a pair of gloves（一副手套）、two pairs of jeans（兩條牛仔褲）。' },
+      { id: 'c6_2', unit: 'U6', tag: '未來式文法', q: '表達未來計畫或將要發生的事，will 與 be going to 的句型規則？', a: '• 主詞 + will + 原形動詞（縮寫：I\'ll, won\'t = will not）。\n• 主詞 + be (am/is/are) going to + 原形動詞。\n• 常見未來時間副詞：tomorrow, tonight, next week, this Friday, in ten minutes, two hours later。' },
+      { id: 'c6_3', unit: 'U6', tag: '四大「花費」動詞', q: '超級必考！cost / spend / pay / take 四個「花費」動詞的主詞與句型怎麼分？', a: '1. 【物品/事物】cost (人) + 金額（過去式同形 cost）。\n2. 【人】spend + 時間/金錢 + on 物品 / V-ing（過去式 spent）。\n3. 【人】pay + 金錢 + for 物品（過去式 paid）。\n4. 【It / 事物】take (人) + 時間 + to V（過去式 took）。' },
+      { id: 'c6_4', unit: 'U6', tag: '快時尚閱讀重點', q: '《The Ugly Truth Behind Beautiful Clothes》中，一件 NT$600 的 T 恤成本分配與環境問題為何？', a: '• 成本分配：retailer（零售商）50%、manufacturer（製造商）35%、others 10%、factory workers（工廠工人）僅 5%。\n• 問題：快時尚使用便宜勞工與聚酯纖維（polyester），洗衣時纖維脫落流入海洋傷害環境（hurt the environment）。' },
+      // Extension
+      { id: 'cE_1', unit: 'EXT', tag: '萬聖節文化', q: 'Halloween（萬聖夜）是哪一天？有哪些傳統活動與核心單字？', a: '• 日期：October 31。\n• 活動：go trick-or-treating（不給糖就搗蛋）、put on a mask or a costume（戴面具或穿道具服）、carve / cut out a pumpkin to make a jack-o\'-lantern（刻南瓜燈）、go to a haunted house（去鬼屋）。' },
+      { id: 'cE_2', unit: 'EXT', tag: '綠野仙蹤漫畫', q: '《The Wonderful Wizard of Oz》中四位主角各自想向奧茲大帝求什麼？結局如何？', a: '• Dorothy（桃樂絲）：go back to Kansas（回堪薩斯州）→ 其實魔法鞋敲三下就能回家。\n• Scarecrow（稻草人）：a brain（頭腦）→ 其實他原本就很聰明。\n• Tin Man（錫人）：a heart（一顆心）→ 他為獅子哭泣時就證明有愛心。\n• Lion（獅子）：courage（勇氣）→ 他打敗西方壞女巫就證明自己很勇敢。' }
+    ];
+
+    const QUESTION_BANK = [
+      // ================= Unit 5《How Do We Go to the Hotel?》共 82 題 =================
+      // --- 一、Word Bank 單字與片語測驗（1~28題） ---
+      { id: 'q5_01', unit: 'U5', type: 'choice', q: '1. We are ______ in the big city, and we don\'t have a map. Let\'s ask someone for help.', opts: ['(A) straight', '(B) lost', '(C) wonderful', '(D) right'], ans: 1, exp: 'lost (adj.) 迷路的。句意：我們在這座大城市裡迷路了，又沒有地圖，找個人幫忙吧。' },
+      { id: 'q5_02', unit: 'U5', type: 'choice', q: '2. Go ______ along this road for two blocks, and you will see the bank.', opts: ['(A) straight', '(B) lost', '(C) across', '(D) around'], ans: 0, exp: 'go straight 直直走。' },
+      { id: 'q5_03', unit: 'U5', type: 'choice', q: '3. The post office is ______ from the hospital. You just need to cross the street.', opts: ['(A) between', '(B) next', '(C) across', '(D) along'], ans: 2, exp: 'across from 在…的對面。' },
+      { id: 'q5_04', unit: 'U5', type: 'choice', q: '4. My school is on the ______ of Spring Road and Sunny Street.', opts: ['(A) block', '(B) corner', '(C) ground', '(D) bell'], ans: 1, exp: 'on the corner of A and B 在 A 路與 B 路的轉角處。' },
+      { id: 'q5_05', unit: 'U5', type: 'choice', q: '5. In the UK, the "______ floor" means the "first floor" in the US.', opts: ['(A) second', '(B) ground', '(C) top', '(D) under'], ans: 1, exp: '課本 p.94 & p.112：英式英文的一樓稱為 the ground floor，美式英文稱為 the first floor。' },
+      { id: 'q5_06', unit: 'U5', type: 'choice', q: '6. We need to ______ the bus at April High School.', opts: ['(A) get off', '(B) turn left', '(C) row a', '(D) go jogging'], ans: 0, exp: 'get off 下（車、飛機等）。' },
+      { id: 'q5_07', unit: 'U5', type: 'choice', q: '7. There are many beautiful trees ______ the river.', opts: ['(A) across', '(B) along', '(C) between', '(D) straight'], ans: 1, exp: 'along (prep.) 沿著。句意：沿著河邊有許多美麗的樹。' },
+      { id: 'q5_08', unit: 'U5', type: 'choice', q: '8. ______, could you tell me how to get to the train station?', opts: ['(A) Thank you', '(B) You\'re welcome', '(C) Excuse me', '(D) Good night'], ans: 2, exp: 'Excuse me. 用於向陌生人詢問、借過或打擾別人時的禮貌用語「請問…」。' },
+      { id: 'q5_09', unit: 'U5', type: 'choice', q: '9. A ______ is smaller and lighter than a motorcycle. Many people ride it to work in Taiwan.', opts: ['(A) ship', '(B) scooter', '(C) plane', '(D) train'], ans: 1, exp: 'scooter 輕型機車／速克達；motorcycle 機車／摩托車。' },
+      { id: 'q5_10', unit: 'U5', type: 'choice', q: '10. A car ______ a big tree last night, but luckily no one got hurt.', opts: ['(A) hit', '(B) flew', '(C) rowed', '(D) asked'], ans: 0, exp: 'hit 碰撞；打擊（三態同形 hit-hit-hit）。' },
+      { id: 'q5_11', unit: 'U5', type: 'choice', q: '11. Seeing the famous play at Shakespeare\'s Globe was a great ______ for Yuki.', opts: ['(A) landmark', '(B) experience', '(C) block', '(D) parking lot'], ans: 1, exp: 'experience (n.) 經歷；經驗。' },
+      { id: 'q5_12', unit: 'U5', type: 'choice', q: '12. Big Ben and Taipei 101 are famous ______ in the world.', opts: ['(A) landmarks', '(B) locals', '(C) supermarkets', '(D) fire stations'], ans: 0, exp: 'landmark (n.) 地標（課本 p.102）。' },
+      { id: 'q5_13', unit: 'U5', type: 'choice', q: '13. When you visit a new city, talking to ______ can help you find the best food.', opts: ['(A) bells', '(B) locals', '(C) lines', '(D) toys'], ans: 1, exp: 'local (n.) 當地人；(adj.) 當地的（課本 p.102）。' },
+      { id: 'q5_14', unit: 'U5', type: 'choice', q: '14. There is no ______ near the restaurant, so you shouldn\'t drive your car there.', opts: ['(A) bus stop', '(B) parking lot', '(C) post office', '(D) movie theater'], ans: 1, exp: 'parking lot 停車場（課本 p.110）。' },
+      { id: 'q5_15', unit: 'U5', type: 'choice', q: '15. Tom\'s birthday is ______ the corner. Let\'s buy a gift for him.', opts: ['(A) just around', '(B) across from', '(C) getting off', '(D) on foot'], ans: 0, exp: '課本 p.106 Taco & Tom 片語：(just) around the corner 即將來臨。' },
+      { id: 'q5_16', unit: 'U5', type: 'fill', q: '16. 【填充】In London, people call the metro "the ______" (三個字母，首字母大寫) or "the underground."', ans: 'Tube', exp: '課本 p.93：London 的地鐵稱為 the Tube 或 the underground。' },
+      { id: 'q5_17', unit: 'U5', type: 'fill', q: '17. 【填充】Green Park is very close to our hotel. Let\'s go there ______ foot. (填介系詞)', ans: 'on', exp: '步行固定搭配介系詞 on → on foot。' },
+      { id: 'q5_18', unit: 'U5', type: 'fill', q: '18. 【填充】Walk straight for two ______ (街區，複數) and turn left on Berkeley Street.', ans: 'blocks', exp: 'block 街區；two blocks 兩個街區。' },
+      { id: 'q5_19', unit: 'U5', type: 'fill', q: '19. 【填充】In British English, people say "rubber" for "______" (橡皮擦) and "biscuit" for "cookie."', ans: 'eraser', exp: '課本 p.112：美式 eraser = 英式 rubber。' },
+      { id: 'q5_20', unit: 'U5', type: 'fill', q: '20. 【填充】In British English, "______" means "soccer," and "chips" means "fries."', ans: 'football', exp: '課本 p.112：美式 soccer = 英式 football。' },
+      { id: 'q5_21', unit: 'U5', type: 'choice', q: '21. We went ______ in Hualien and took many photos of the mountains and sea.', opts: ['(A) sightseeing', '(B) straight', '(C) lost', '(D) across'], ans: 0, exp: 'go sightseeing 觀光；遊覽（課本 p.103 & p.168）。' },
+      { id: 'q5_22', unit: 'U5', type: 'choice', q: '22. Let\'s wait for the bus at the ______ in front of the department store.', opts: ['(A) fire station', '(B) bus stop', '(C) post office', '(D) pool'], ans: 1, exp: 'bus stop 公車站。' },
+      { id: 'q5_23', unit: 'U5', type: 'choice', q: '23. Firefighters work at a ______ and help put out fires.', opts: ['(A) police station', '(B) fire station', '(C) train station', '(D) bank'], ans: 1, exp: 'fire station 消防局。' },
+      { id: 'q5_24', unit: 'U5', type: 'choice', q: '24. My sister works as a nurse in a big ______.', opts: ['(A) hospital', '(B) toy store', '(C) pool', '(D) supermarket'], ans: 0, exp: 'hospital 醫院。' },
+      { id: 'q5_25', unit: 'U5', type: 'choice', q: '25. The sound of the ______ from Big Ben at noon was loud and beautiful.', opts: ['(A) bells', '(B) maps', '(C) lines', '(D) blocks'], ans: 0, exp: 'bell 鐘；鈴。' },
+      { id: 'q5_26', unit: 'U5', type: 'choice', q: '26. You can take the purple ______ of the metro and get off at Sky Park Station.', opts: ['(A) line', '(B) corner', '(C) ground', '(D) block'], ans: 0, exp: 'line 路線（捷運紫線 the purple line，課本 p.110）。' },
+      { id: 'q5_27', unit: 'U5', type: 'choice', q: '27. In American English, children love eating "candy," while in British English they call it "______."', opts: ['(A) telly', '(B) sweets', '(C) chips', '(D) rubber'], ans: 1, exp: '課本 p.112：candy (US) = sweets (UK)。' },
+      { id: 'q5_28', unit: 'U5', type: 'choice', q: '28. Which word has the same meaning as "bike"?', opts: ['(A) motorcycle', '(B) scooter', '(C) bicycle', '(D) taxi'], ans: 2, exp: '課本 p.96 & p.164：bike = bicycle 單車。' },
+
+      // --- 二、文法重點（交通方式、問路指路、方位介系詞、go + V-ing，29~60題） ---
+      { id: 'q5_29', unit: 'U5', type: 'choice', q: '29. A: ______ does Johnny go to work?  B: He goes to work by motorcycle.', opts: ['(A) Where', '(B) How', '(C) What', '(D) Who'], ans: 1, exp: '詢問交通方式用疑問詞 How。' },
+      { id: 'q5_30', unit: 'U5', type: 'choice', q: '30. My father usually ______ a car to his office, but today he went there ______ metro.', opts: ['(A) drives; by', '(B) takes; on', '(C) rides; by', '(D) by; drives'], ans: 0, exp: '開車用動詞 drive (a car)；搭乘捷運放句尾用介系詞片語 by metro。' },
+      { id: 'q5_31', unit: 'U5', type: 'choice', q: '31. Did you go to the library ______ yesterday afternoon?', opts: ['(A) by a bike', '(B) on foot', '(C) take a bus', '(D) by the train'], ans: 1, exp: 'by 後面直接加交通工具（不可加 a/the）；on foot（步行）用法正確。' },
+      { id: 'q5_32', unit: 'U5', type: 'choice', q: '32. The girl ______ a bike to the park every weekend.', opts: ['(A) takes', '(B) drives', '(C) rides', '(D) rows'], ans: 2, exp: '騎腳踏車／機車用動詞 ride；過去式為 rode，三單現在式為 rides。' },
+      { id: 'q5_33', unit: 'U5', type: 'choice', q: '33. We ______ a plane to the USA last summer.', opts: ['(A) rode', '(B) drove', '(C) took', '(D) walked'], ans: 2, exp: '搭飛機可用 take a plane 或 fly (a plane)，過去式為 took。' },
+      { id: 'q5_34', unit: 'U5', type: 'choice', q: '34. A: How did they go to the museum?  B: They ______.', opts: ['(A) by taxi', '(B) took a taxi', '(C) on a taxi', '(D) rode a taxi'], ans: 1, exp: 'B 句缺動詞，應選過去式動詞片語 took a taxi（或 They went there by taxi）。' },
+      { id: 'q5_35', unit: 'U5', type: 'choice', q: '35. Look! Those people are ______ a boat on the lake.', opts: ['(A) riding', '(B) driving', '(C) rowing', '(D) flying'], ans: 2, exp: '劃小船用 row a boat（課本 p.95）；搭大船用 take a boat / take a ship。' },
+      { id: 'q5_36', unit: 'U5', type: 'choice', q: '36. Excuse me. How do I get ______ the police station?', opts: ['(A) to', '(B) in', '(C) on', '(D) at'], ans: 0, exp: '到達某地：get to + 地點。' },
+      { id: 'q5_37', unit: 'U5', type: 'choice', q: '37. It\'s getting dark. How can we get ______?', opts: ['(A) to home', '(B) home', '(C) at home', '(D) in home'], ans: 1, exp: 'home 和 there 為地方副詞，前面不加介系詞 to → get home。' },
+      { id: 'q5_38', unit: 'U5', type: 'choice', q: '38. Turn left ______ Second Street, and you can see the flower market ______ your left.', opts: ['(A) on; on', '(B) at; in', '(C) in; on', '(D) to; at'], ans: 0, exp: '在某條街轉彎用 turn left/right on + 路名；在左邊／右邊用 on the/your left/right。' },
+      { id: 'q5_39', unit: 'U5', type: 'choice', q: '39. Turn right ______ the police station, and walk along the street.', opts: ['(A) on', '(B) at', '(C) to', '(D) between'], ans: 1, exp: '在某建築物或路口轉彎用 at（如 turn right at the police station，課本 p.99）。' },
+      { id: 'q5_40', unit: 'U5', type: 'choice', q: '40. The bank is ______ the hotel and the fire station.', opts: ['(A) across', '(B) between', '(C) next', '(D) corner'], ans: 1, exp: 'between A and B 在 A 與 B 之間（課本 p.98）。' },
+      { id: 'q5_41', unit: 'U5', type: 'choice', q: '41. The hospital is ______ to the school. They are side by side.', opts: ['(A) across', '(B) between', '(C) next', '(D) along'], ans: 2, exp: 'next to 在…隔壁／旁邊。' },
+      { id: 'q5_42', unit: 'U5', type: 'choice', q: '42. My brother likes to ______ in the pool every Saturday morning.', opts: ['(A) go swim', '(B) go swimming', '(C) going swim', '(D) goes swimming'], ans: 1, exp: 'like to + 原形動詞，游泳片語為 go swimming。' },
+      { id: 'q5_43', unit: 'U5', type: 'choice', q: '43. Let\'s ______ at the beach this Sunday! The waves will be great.', opts: ['(A) go surfing', '(B) go mountain climbing', '(C) go biking', '(D) go jogging'], ans: 0, exp: '在海灘（beach）最適合衝浪 go surfing（或玩帆船 go sailing）。' },
+      { id: 'q5_44', unit: 'U5', type: 'choice', q: '44. Many people enjoy ______ in the park in the early morning.', opts: ['(A) go jogging', '(B) going jogging', '(C) to go jog', '(D) went jogging'], ans: 1, exp: 'enjoy 後面接動名詞 V-ing → going jogging。' },
+      { id: 'q5_45', unit: 'U5', type: 'choice', q: '45. Which sentence is CORRECT?', opts: ['(A) She goes to school by a bus.', '(B) He took metro to Taipei.', '(C) They walked to the theater on foot.', '(D) We went to the island by ship.'], ans: 3, exp: '(A)去掉 a；(B)took the metro；(C)walked 與 on foot 語意重複；(D)by ship 完全正確！' },
+      { id: 'q5_46', unit: 'U5', type: 'fill', q: '46. 【填充】She went to the theater ______ foot yesterday. (填介系詞)', ans: 'on', exp: 'on foot 步行。' },
+      { id: 'q5_47', unit: 'U5', type: 'fill', q: '47. 【填充】How ______ (助動詞) you and Peter go to the bank this afternoon?', ans: 'did', exp: '課本 p.96 原句：this afternoon 表過去時間，助動詞用 did。' },
+      { id: 'q5_48', unit: 'U5', type: 'fill', q: '48. 【填充】The post office is ______ Spring Road. (在某條路上，填介系詞)', ans: 'on', exp: '課本 p.98：The post office is on Spring Road.（在某條路上用介系詞 on）。' },
+      { id: 'q5_49', unit: 'U5', type: 'fill', q: '49. 【填充】In English intonation (語調), Yes/No questions like "Are you sure?" usually end with a ______ (rising / falling) tone.', ans: 'rising', exp: '課本 p.106 Sounds and Letters：Yes/No 問句句尾通常用上揚語調（rising tone），Wh- 問句與肯定句用下降語調。' },
+      { id: 'q5_50', unit: 'U5', type: 'fill', q: '50. 【填充】Mr. Song ______ (take 的過去式) a bus to work this morning.', ans: 'took', exp: 'take 的不規則過去式為 took。' },
+      { id: 'q5_51', unit: 'U5', type: 'choice', q: '51. A: ______ is the movie theater?  B: It\'s across from the train station.', opts: ['(A) How', '(B) Where', '(C) What', '(D) When'], ans: 1, exp: '回答地點位置（在火車站對面），疑問詞用 Where。' },
+      { id: 'q5_52', unit: 'U5', type: 'choice', q: '52. Walk ______ Fourth Street for one block and turn left ______ the flower market.', opts: ['(A) along; at', '(B) at; on', '(C) on; in', '(D) between; at'], ans: 0, exp: '課本 p.100 原句：Walk along Fourth Street for one block and turn left at the flower market.' },
+      { id: 'q5_53', unit: 'U5', type: 'choice', q: '53. My uncle is a pilot. He can ______ an airplane.', opts: ['(A) ride', '(B) fly', '(C) row', '(D) walk'], ans: 1, exp: '駕駛飛機用動詞 fly（fly a plane / fly an airplane）。' },
+      { id: 'q5_54', unit: 'U5', type: 'choice', q: '54. A: Can we ______ a taxi home?  B: Sure.', opts: ['(A) take', '(B) ride', '(C) by', '(D) drive'], ans: 0, exp: '搭計程車用 take a taxi。' },
+      { id: 'q5_55', unit: 'U5', type: 'choice', q: '55. What ______ wonderful day! We saw a play and took a boat ride.', opts: ['(A) a', '(B) an', '(C) the', '(D) /'], ans: 0, exp: '課本 p.104 感嘆句原句：What a wonderful day!（What + a/an + 形容詞 + 單數可數名詞!）。' },
+      { id: 'q5_56', unit: 'U5', type: 'choice', q: '56. I was busy ______ pictures when the clock hit twelve.', opts: ['(A) take', '(B) took', '(C) taking', '(D) to take'], ans: 2, exp: '課本 p.103 原句：be busy + V-ing（忙於做某事）→ busy taking pictures。' },
+      { id: 'q5_57', unit: 'U5', type: 'choice', q: '57. The plan for today was ______ a play at Shakespeare\'s Globe.', opts: ['(A) see', '(B) to see', '(C) saw', '(D) sees'], ans: 1, exp: '課本 p.103 原句：The plan ... was to see a play（不定詞 to V 當主詞補語）。' },
+      { id: 'q5_58', unit: 'U5', type: 'choice', q: '58. Listen! Do you hear the ______ of the bells?', opts: ['(A) sound', '(B) map', '(C) corner', '(D) block'], ans: 0, exp: 'the sound of the bells 鐘聲。' },
+      { id: 'q5_59', unit: 'U5', type: 'choice', q: '59. Why don\'t we go ______ in the mountains this weekend?', opts: ['(A) climb', '(B) climbing', '(C) mountain climbing', '(D) to climb mountain'], ans: 2, exp: 'go mountain climbing 爬山（課本 p.101）。' },
+      { id: 'q5_60', unit: 'U5', type: 'choice', q: '60. In the picture, the girl ______ my right is my younger sister.', opts: ['(A) on', '(B) in', '(C) at', '(D) to'], ans: 0, exp: '課本 p.163 Word Bank 例句：on my right 在我的右邊。' },
+
+      // --- 三、課文對話、倫敦遊記與應用閱讀測驗（61~82題） ---
+      { id: 'q5_61', unit: 'U5', type: 'choice', q: '61. 【Dialogue p.93】Where are the Katos at the beginning of the dialogue?', opts: ['(A) At Green Park.', '(B) At an airport in London.', '(C) At a supermarket.', '(D) At Shakespeare\'s Globe.'], ans: 1, exp: '課本 p.93 開頭：(The Katos are at an airport in London.)。' },
+      { id: 'q5_62', unit: 'U5', type: 'choice', q: '62. 【Dialogue p.93】Why did the Katos decide to go to their hotel by metro?', opts: ['(A) Because the metro is free.', '(B) Because their hotel is near Green Park Station.', '(C) Because they wanted to see Big Ben first.', '(D) Because there were no trains.'], ans: 1, exp: '課本 p.93 Mom 說：Let\'s go by metro because our hotel is near Green Park Station.' },
+      { id: 'q5_63', unit: 'U5', type: 'choice', q: '63. 【Dialogue p.93】Why did Yuki and her parents ask a man for help on Piccadilly Road?', opts: ['(A) Because they missed their flight.', '(B) Because they were lost and didn\'t have a map.', '(C) Because they lost their bags.', '(D) Because they wanted to buy a metro ticket.'], ans: 1, exp: '課本 p.93 Mom 說：We are lost, but we don\'t have a map. Let\'s ask someone for help.' },
+      { id: 'q5_64', unit: 'U5', type: 'choice', q: '64. 【Dialogue p.93–94】According to the man\'s directions, where is the May Fair Hotel?', opts: ['(A) Across from a supermarket on Stratton Street.', '(B) Next to Green Park Station.', '(C) Between a bank and a post office.', '(D) On Piccadilly Road.'], ans: 0, exp: '課本 p.93：Then turn left at the corner of Stratton Street and Berkeley Street. The hotel is across from a supermarket. (p.94 地圖選 1)。' },
+      { id: 'q5_65', unit: 'U5', type: 'choice', q: '65. 【Dialogue p.94】At the hotel, why was Dad confused about "the first floor"?', opts: ['(A) Because the hotel had no stairs.', '(B) Because in the UK, the ground floor is the first floor in the US, so "first floor" is one floor up.', '(C) Because Room 101 was on the roof.', '(D) Because he couldn\'t read English.'], ans: 1, exp: '英式樓層的 ground floor 才是美式一樓，英式 first floor 相當於美式二樓。' },
+      { id: 'q5_66', unit: 'U5', type: 'choice', q: '66. 【Reading p.103–105】What is the main idea of "A Fun Day in London"?', opts: ['(A) The Katos had a long walk to Shakespeare\'s Globe.', '(B) The Katos visited many places and saw a play in London.', '(C) The Katos were happy to see William Shakespeare\'s work.', '(D) The Katos got lost in London all day.'], ans: 1, exp: '課本 p.105 After You Read A 正解 (B)：Kato 一家在倫敦參觀了許多景點並看了一齣戲劇。' },
+      { id: 'q5_67', unit: 'U5', type: 'choice', q: '67. 【Reading p.103】What did the Katos do at Hyde Park?', opts: ['(A) They saw Romeo and Juliet.', '(B) They went bird watching and walked around the lake.', '(C) They enjoyed afternoon tea on a boat.', '(D) They heard Big Ben hit twelve.'], ans: 1, exp: '課本 p.103：First, we took a bus to Hyde Park and went bird watching there. Then we walked around the lake.' },
+      { id: 'q5_68', unit: 'U5', type: 'choice', q: '68. 【Reading p.103】How did the Katos go from Hyde Park to Big Ben, and what time did they get there?', opts: ['(A) By bus; at 10:00 a.m.', '(B) By metro; around 12:00 p.m. (when the clock hit twelve)', '(C) On foot; at 3:00 p.m.', '(D) By boat; in the evening'], ans: 1, exp: '課本 p.103：After that, we went to Big Ben by metro. I was busy taking pictures when the clock hit twelve.' },
+      { id: 'q5_69', unit: 'U5', type: 'choice', q: '69. 【Reading p.104】What play did the Katos watch at Shakespeare\'s Globe around 12:30?', opts: ['(A) Hamlet', '(B) Romeo and Juliet', '(C) The Wizard of Oz', '(D) Cinderella'], ans: 1, exp: '課本 p.104：There, we saw Shakespeare\'s Romeo and Juliet.' },
+      { id: 'q5_70', unit: 'U5', type: 'choice', q: '70. 【Reading p.104】What was the Katos\' final activity on their second day in London?', opts: ['(A) Having a big breakfast at the hotel.', '(B) Going on a boat ride on the River Thames and enjoying afternoon tea on the boat.', '(C) Shopping at a supermarket.', '(D) Taking a train back to the airport.'], ans: 1, exp: '課本 p.104：Finally, we went on a boat ride on the River Thames and enjoyed afternoon tea on the boat.' },
+      { id: 'q5_71', unit: 'U5', type: 'choice', q: '71. 【Reading p.103–104】Put the Katos\' schedule in London in the correct order:\n(a) Boat ride on the River Thames  (b) Hyde Park  (c) Big Ben  (d) Shakespeare\'s Globe', opts: ['(A) b → c → d → a', '(B) c → b → a → d', '(C) b → d → c → a', '(D) d → b → c → a'], ans: 0, exp: '課本順序：First (Hyde Park) → After that (Big Ben) → Around 12:30 (Shakespeare\'s Globe) → Finally (River Thames boat ride)。' },
+      { id: 'q5_72', unit: 'U5', type: 'choice', q: '72. 【Exercise Reading p.109–111】Why did Jonathan and Sammy change the birthday party restaurant from Oliver\'s Restaurant to River Water?', opts: ['(A) Because Oliver\'s Restaurant is closed on Saturdays.', '(B) Because Oliver\'s Restaurant doesn\'t have a table for twelve this Saturday night.', '(C) Because River Water has a big parking lot.', '(D) Because Oliver\'s Restaurant is too far from the station.'], ans: 1, exp: '課本 p.109：Oliver\'s Restaurant doesn\'t have a table for twelve this Saturday night, so we changed to River Water.' },
+      { id: 'q5_73', unit: 'U5', type: 'choice', q: '73. 【Exercise Reading p.111 第1題】Which is true about Sammy\'s birthday party?', opts: ['(A) It\'s on a Sunday evening.', '(B) It\'s for Jonathan\'s birthday.', '(C) People can take a train there.', '(D) Only ten people are going to the party.'], ans: 2, exp: '課本 p.111 第 1 題正解 (C)：圖右方說明可搭火車在 Sky Park Station 下車（且共 12 人、星期六晚上、為 Sammy 慶生）。' },
+      { id: 'q5_74', unit: 'U5', type: 'choice', q: '74. 【Exercise Reading p.111 第2題】Kyle doesn\'t want to walk too much. Which is the best way for him to get to the restaurant?', opts: ['(A) Drive a car.', '(B) Take Bus 711.', '(C) Take the train.', '(D) Take the metro.'], ans: 1, exp: '課本 p.111 第 2 題正解 (B)：搭 711 或 Red 1 公車在 April High School 下車，過馬路就在轉角，走路最短（捷運要走 15 分鐘）。' },
+      { id: 'q5_75', unit: 'U5', type: 'choice', q: '75. 【Exercise Reading p.111 第3題】Sandra is now at the wrong restaurant (Oliver\'s Restaurant on John St.). How should Jonathan give her directions to River Water?', opts: ['(A) Go down John St. and turn right on Red Sun St. Then walk straight for one block.', '(B) Go down Forest St. Turn left on Yellow Tree Rd. and walk for five minutes.', '(C) Walk along Yellow Tree Rd. for one block and turn right.', '(D) Walk along John St. Turn left on Red Sun St. and keep going. It\'s on the corner of Forest St. and Red Sun St.'], ans: 3, exp: '課本 p.111 第 3 題正解 (D)：從 John St. 往北走左轉進 Red Sun St. 直走，River Water 就在 Forest St. 與 Red Sun St. 的轉角。' },
+      { id: 'q5_76', unit: 'U5', type: 'choice', q: '76. 【Listening Exercise p.108 B-1】Someone asks: "Excuse me. How do I get to the bank?" Which is the best response?', opts: ['(A) You can go there by train.', '(B) We are on the ground floor.', '(C) Turn right at the temple there. It\'s on your left.', '(D) I went to a pool with my friend.'], ans: 2, exp: '課本 p.108 B-1 正解 (C)：問具體路線時應回答方向指引。' },
+      { id: 'q5_77', unit: 'U5', type: 'choice', q: '77. 【Listening Exercise p.108 B-2】Someone asks: "What did you do in your free time last weekend?" Which is the best response?', opts: ['(A) It was a wonderful holiday.', '(B) I go swimming every weekend.', '(C) I went to a pool with my friend.', '(D) Turn left on First Street.'], ans: 2, exp: '課本 p.108 B-2 正解 (C)：問句為過去式（What did you do... last weekend），回答須用過去式 went。' },
+      { id: 'q5_78', unit: 'U5', type: 'fill', q: '78. 【填充】In the reading "A Fun Day in London," the Katos used sequence words like "First," "Then," "After that," and "______" to show the order of events.', ans: 'Finally', exp: '課本 p.103 Reading Clue：使用 First、Then、After that、Finally 表示事件發生的先後順序。' },
+      { id: 'q5_79', unit: 'U5', type: 'fill', q: '79. 【填充】The Katos saw William Shakespeare\'s famous play "Romeo and ______" at Shakespeare\'s Globe.', ans: 'Juliet', exp: '課本 p.104：Shakespeare\'s Romeo and Juliet（羅密歐與茱麗葉）。' },
+      { id: 'q5_80', unit: 'U5', type: 'choice', q: '80. Which of the following is NOT in London according to Unit 5?', opts: ['(A) Big Ben', '(B) The River Thames', '(C) Dragon and Tiger Pagodas', '(D) Hyde Park'], ans: 2, exp: 'Dragon and Tiger Pagodas（龍虎塔）與 Liuhe Night Market（六合夜市）位於高雄（課本 p.105）。' },
+      { id: 'q5_81', unit: 'U5', type: 'choice', q: '81. What does "by" mean in the sentence "Let\'s go to Indonesia by ship"?', opts: ['(A) 在…旁邊', '(B) 搭乘；藉由…方式', '(C) 經過', '(D) 直到…為止'], ans: 1, exp: '課本 p.164 Word Bank：by (prep.) 搭乘；藉由…方式。' },
+      { id: 'q5_82', unit: 'U5', type: 'fill', q: '82. 【填充】In the US, people take "the metro" to work; in the UK, people take "the ______" (11個字母).', ans: 'underground', exp: '課本 p.112 Word Power：the metro (US) = the underground (UK)。' },
+
+      // ================= Unit 6《I'll Take Two Pairs of Gloves》共 82 題 =================
+      // --- 一、Word Bank 單字與衣物配件測驗（1~28題） ---
+      { id: 'q6_01', unit: 'U6', type: 'choice', q: '1. The winter jacket is too ______ for me. I don\'t have that much money.', opts: ['(A) cheap', '(B) expensive', '(C) funny', '(D) low'], ans: 1, exp: 'expensive (adj.) 昂貴的。句意：這件冬衣對我來說太貴了，我沒有那麼多錢。' },
+      { id: 'q6_02', unit: 'U6', type: 'choice', q: '2. Look at the sign! All the sweaters and coats in this store are ______ today.', opts: ['(A) on sale', '(B) on foot', '(C) at most', '(D) take off'], ans: 0, exp: 'on sale 特價中（課本 p.116 & p.166）。' },
+      { id: 'q6_03', unit: 'U6', type: 'choice', q: '3. Here is NT$1,000 for the NT$850 backpack, and here is your NT$150 ______.', opts: ['(A) price', '(B) change', '(C) total', '(D) cash'], ans: 1, exp: 'change (n.) 找零（課本 p.116 & p.167）。' },
+      { id: 'q6_04', unit: 'U6', type: 'choice', q: '4. Clerk: The ______ is NT$510. How would you like to pay, in cash or by card?', opts: ['(A) total', '(B) pair', '(C) ring', '(D) truth'], ans: 0, exp: 'total (n.) 總計（的）；全部（的）（課本 p.116）。' },
+      { id: 'q6_05', unit: 'U6', type: 'choice', q: '5. A: What is the ______ of the popcorn?  B: It is 90 dollars.', opts: ['(A) price', '(B) change', '(C) second', '(D) environment'], ans: 0, exp: 'price (n.) 價格（課本 p.166 例句）。' },
+      { id: 'q6_06', unit: 'U6', type: 'choice', q: '6. Please ______ your shoes before you walk into the living room.', opts: ['(A) put on', '(B) take off', '(C) come off', '(D) cut out'], ans: 1, exp: 'take off 脫下（鞋子、衣物等）；put on 穿上、戴上（課本 p.118 & p.168）。' },
+      { id: 'q6_07', unit: 'U6', type: 'choice', q: '7. It\'s cold outside. Remember to ______ your coat before you leave.', opts: ['(A) put on', '(B) take off', '(C) come off', '(D) save'], ans: 0, exp: 'put on 穿上（外套）（課本 p.118 & p.168）。' },
+      { id: 'q6_08', unit: 'U6', type: 'choice', q: '8. Todd\'s baseball ______ is black, and mine is blue.', opts: ['(A) cap', '(B) belt', '(C) tie', '(D) ring'], ans: 0, exp: 'cap (n.)（前有遮簷的）帽子，如棒球帽（課本 p.117 & p.167）。' },
+      { id: 'q6_09', unit: 'U6', type: 'choice', q: '9. Hannah bought her dad a nice ______ to go with his white shirt for Father\'s Day.', opts: ['(A) skirt', '(B) dress', '(C) tie', '(D) shorts'], ans: 2, exp: 'tie (n.) 領帶（課本 p.167 例句）。' },
+      { id: 'q6_10', unit: 'U6', type: 'choice', q: '10. Sherry\'s boyfriend gave her a beautiful ______ for her finger on her birthday.', opts: ['(A) ring', '(B) belt', '(C) sock', '(D) keychain'], ans: 0, exp: 'ring (n.) 戒指；環（狀物）（課本 p.118 & p.168）。' },
+      { id: 'q6_11', unit: 'U6', type: 'choice', q: '11. Let\'s not walk there. We can ______ time by taking the metro.', opts: ['(A) spend', '(B) save', '(C) waste', '(D) hurt'], ans: 1, exp: 'save (v.) 節省（時間、金錢）（課本 p.115 & p.167）。' },
+      { id: 'q6_12', unit: 'U6', type: 'choice', q: '12. Many people like fast fashion because they can buy new clothes at ______ prices.', opts: ['(A) high', '(B) low', '(C) ugly', '(D) expensive'], ans: 1, exp: 'low (adj.) 低的；at low prices 以低廉的價格（課本 p.126）。' },
+      { id: 'q6_13', unit: 'U6', type: 'choice', q: '13. Why is the paint ______ the old walls? We should paint the house again.', opts: ['(A) coming off', '(B) taking off', '(C) putting on', '(D) going off'], ans: 0, exp: 'come off 從…脫落（課本 p.127 & p.168 例句）。' },
+      { id: 'q6_14', unit: 'U6', type: 'choice', q: '14. Plastic waste in the ocean ______ sea animals and the environment.', opts: ['(A) saves', '(B) hurts', '(C) pays', '(D) costs'], ans: 1, exp: 'hurt (v.) 傷害（課本 p.127 & p.168）。' },
+      { id: 'q6_15', unit: 'U6', type: 'choice', q: '15. Lily is good at singing. ______, her paintings are very beautiful.', opts: ['(A) What\'s more', '(B) At most', '(C) On sale', '(D) In cash'], ans: 0, exp: 'What\'s more 而且；此外（用來補充更進一步的資訊，課本 p.127 & p.168）。' },
+      { id: 'q6_16', unit: 'U6', type: 'fill', q: '16. 【填充】I will spend ______ ______ (至多，兩個字) 299 dollars on a phone case.', ans: 'at most', exp: '課本 p.114：at most 至多。' },
+      { id: 'q6_17', unit: 'U6', type: 'fill', q: '17. 【填充】You can pay in ______ (現金) or by credit card at the checkout.', ans: 'cash', exp: '課本 p.116 & p.168：in cash 用現金付款。' },
+      { id: 'q6_18', unit: 'U6', type: 'fill', q: '18. 【填充】Can you please give me a ______ (秒鐘)? I\'ll be right there.', ans: 'second', exp: '課本 p.128 & p.168：second (n.) 秒。' },
+      { id: 'q6_19', unit: 'U6', type: 'fill', q: '19. 【填充】There are about two ______ (千，不加 s) students in our junior high school.', ans: 'thousand', exp: '課本 p.166 例句：明確數字 + thousand 不加 s（two thousand students）。' },
+      { id: 'q6_20', unit: 'U6', type: 'fill', q: '20. 【填充】I ______ ______ (想要，兩個字) to have some cookies and black tea.', ans: 'would like', exp: '課本 p.116 & p.167：would like 想要（would like to + V）。' },
+      { id: 'q6_21', unit: 'U6', type: 'choice', q: '21. My pants are too loose (鬆的). I need a ______ to hold them up.', opts: ['(A) belt', '(B) tie', '(C) scarf', '(D) headphone'], ans: 0, exp: 'belt (n.) 腰帶；皮帶（課本 p.117 & p.167）。' },
+      { id: 'q6_22', unit: 'U6', type: 'choice', q: '22. Tina is going to wear a beautiful red ______ to the dinner party tonight.', opts: ['(A) dress', '(B) shorts', '(C) jeans', '(D) sneakers'], ans: 0, exp: 'a red dress 一件紅色洋裝（dress 可作「洋裝」或動詞「打扮」）。' },
+      { id: 'q6_23', unit: 'U6', type: 'choice', q: '23. What does the idiom "cost an arm and a leg" mean? (課本 p.130)', opts: ['(A) 非常便宜', '(B) 極其昂貴', '(C) 免費贈送', '(D) 受傷住院'], ans: 1, exp: '課本 p.130 Taco & Tom：cost an arm and a leg 極其昂貴。' },
+      { id: 'q6_24', unit: 'U6', type: 'choice', q: '24. Stop for a second and think: "Do I need it, or do I want it?" Buy only ______ things.', opts: ['(A) necessary', '(B) unnecessary', '(C) ugly', '(D) funny'], ans: 0, exp: '課本 p.133：necessary 必要的；unnecessary 不必要的。' },
+      { id: 'q6_25', unit: 'U6', type: 'choice', q: '25. We should protect the ______ and not throw trash into the sea.', opts: ['(A) environment', '(B) checkout', '(C) fashion', '(D) price'], ans: 0, exp: 'environment (n.) 環境（課本 p.127 & p.168）。' },
+      { id: 'q6_26', unit: 'U6', type: 'choice', q: '26. Tell me the ______. Did you break the window yesterday?', opts: ['(A) truth', '(B) fashion', '(C) change', '(D) list'], ans: 0, exp: 'truth (n.) 真相；事實（課本 p.126 & p.168）。' },
+      { id: 'q6_27', unit: 'U6', type: 'choice', q: '27. These notebooks are on sale now. They are only 10 dollars ______.', opts: ['(A) each', '(B) total', '(C) most', '(D) fast'], ans: 0, exp: '課本 p.166 例句：They are only 10 dollars each.（每本只要 10 元）。' },
+      { id: 'q6_28', unit: 'U6', type: 'choice', q: '28. Make a shopping ______ before you go to the supermarket so you won\'t buy unnecessary things.', opts: ['(A) list', '(B) line', '(C) pair', '(D) second'], ans: 0, exp: '課本 p.133：list (n.) 清單（a shopping list 購物清單）。' },
+
+      // --- 二、文法重點（成雙名詞、未來式 will / be going to、cost/spend/pay/take，29~62題） ---
+      { id: 'q6_29', unit: 'U6', type: 'choice', q: '29. Jamie wants to buy two ______ of gloves for his grandpa.', opts: ['(A) pair', '(B) pairs', '(C) piece', '(D) pieces'], ans: 1, exp: '手套成雙使用 pair，兩副為 two pairs of gloves（課本 p.116 & p.118）。' },
+      { id: 'q6_30', unit: 'U6', type: 'choice', q: '30. This pair of glasses ______ NT$3,000. They are very light and comfortable.', opts: ['(A) cost', '(B) costs', '(C) spend', '(D) pay'], ans: 1, exp: '主詞是單數的 "This pair"（這一副），現在式動詞要加 s → costs。' },
+      { id: 'q6_31', unit: 'U6', type: 'choice', q: '31. A: What ______ you wear to the Christmas party tomorrow?  B: I\'ll wear a funny sweater.', opts: ['(A) do', '(B) did', '(C) will', '(D) are'], ans: 2, exp: '時間副詞為 tomorrow（明天），詢問未來動作使用助動詞 will + 原形動詞 wear。' },
+      { id: 'q6_32', unit: 'U6', type: 'choice', q: '32. Ted and Kate ______ to the library tomorrow morning. They will go to the museum.', opts: ['(A) don\'t go', '(B) didn\'t go', '(C) won\'t go', '(D) aren\'t go'], ans: 2, exp: 'will not 的縮寫為 won\'t，後面接原形動詞 go（課本 p.120）。' },
+      { id: 'q6_33', unit: 'U6', type: 'choice', q: '33. A: Will Jack wear a shirt to work this Friday?  B: No, he ______.', opts: ['(A) will', '(B) won\'t', '(C) isn\'t', '(D) doesn\'t'], ans: 1, exp: 'Will 開頭的問句，否定簡答用 No, 主詞 + won\'t.（肯定簡答用 Yes, 主詞 + will.，不可縮寫）。' },
+      { id: 'q6_34', unit: 'U6', type: 'choice', q: '34. A: ______ Pam and her mom going to do the day after tomorrow?  B: They are going to shop for clothes.', opts: ['(A) What will', '(B) What are', '(C) How are', '(D) Where do'], ans: 1, exp: 'be going to 表達未來計畫，主詞 Pam and her mom 為複數，be 動詞用 are（課本 p.122）。' },
+      { id: 'q6_35', unit: 'U6', type: 'choice', q: '35. There ______ a big basketball game in our school next week.', opts: ['(A) will have', '(B) is going to have', '(C) will be', '(D) are going to be'], ans: 2, exp: '「某地將會有…」用 There will be 或 There is/are going to be（不可用 have！）。' },
+      { id: 'q6_36', unit: 'U6', type: 'choice', q: '36. The department store will open ______.', opts: ['(A) yesterday', '(B) two hours ago', '(C) in ten minutes', '(D) last night'], ans: 2, exp: '「in + 一段時間」（如 in ten minutes 十分鐘後）用於未來式。' },
+      { id: 'q6_37', unit: 'U6', type: 'choice', q: '37. The sweater ______ Jamie NT$500. She thought the price was a little high.', opts: ['(A) cost', '(B) spent', '(C) paid', '(D) took'], ans: 0, exp: '主詞是「物品（The sweater）」＋人＋金額，動詞用 cost（過去式同形 cost）。' },
+      { id: 'q6_38', unit: 'U6', type: 'choice', q: '38. Sam ______ fifty thousand NT dollars on his new scooter last month.', opts: ['(A) cost', '(B) spent', '(C) paid', '(D) took'], ans: 1, exp: '主詞是「人（Sam）」＋金額＋on 物品，動詞用 spend（過去式 spent，課本 p.123）。' },
+      { id: 'q6_39', unit: 'U6', type: 'choice', q: '39. Paula ______ NT$400 for the white T-shirt yesterday.', opts: ['(A) cost', '(B) spent', '(C) paid', '(D) took'], ans: 2, exp: '主詞是「人（Paula）」＋金額＋for 物品，動詞用 pay（過去式 paid，課本 p.123）。' },
+      { id: 'q6_40', unit: 'U6', type: 'choice', q: '40. It ______ them three hours to drive to the national park yesterday.', opts: ['(A) cost', '(B) spent', '(C) paid', '(D) took'], ans: 3, exp: 'It + take (過去式 took) + 人 + 時間 + to V（課本 p.124）。' },
+      { id: 'q6_41', unit: 'U6', type: 'choice', q: '41. On rainy days, Joyce spends 15 minutes ______ to the market.', opts: ['(A) bike', '(B) biking', '(C) to bike', '(D) biked'], ans: 1, exp: '人 + spend + 時間 + V-ing（課本 p.124 原句）。' },
+      { id: 'q6_42', unit: 'U6', type: 'choice', q: '42. A: ______ did your new sneakers cost?  B: They cost me NT$2,500.', opts: ['(A) How long', '(B) How much', '(C) How many', '(D) How often'], ans: 1, exp: '詢問價錢／金額用 How much（課本 p.123）。' },
+      { id: 'q6_43', unit: 'U6', type: 'choice', q: '43. A: ______ does it usually take you to climb up the mountain?  B: About two hours.', opts: ['(A) How long', '(B) How much', '(C) How old', '(D) How far'], ans: 0, exp: '詢問花費多少時間用 How long（課本 p.124）。' },
+      { id: 'q6_44', unit: 'U6', type: 'choice', q: '44. Which sentence is CORRECT?', opts: ['(A) The sunglasses spent Yuki NT$990.', '(B) Yuki paid NT$990 on the sunglasses.', '(C) It took Yuki two hours shopping for the sunglasses.', '(D) Yuki spent two hours shopping at the store.'], ans: 3, exp: '課本 p.134 Review 3 總整理：(A)物品當主詞用 cost；(B)paid 搭配 for；(C)It took 搭配 to V；(D)人 + spent + 時間 + V-ing 完全正確！' },
+      { id: 'q6_45', unit: 'U6', type: 'fill', q: '45. 【填充】It ______ (take 的過去式) me half an hour to clean up my room yesterday.', ans: 'took', exp: 'yesterday 表過去時間，take 的過去式為 took。' },
+      { id: 'q6_46', unit: 'U6', type: 'fill', q: '46. 【填充】How much did Jamie spend ______ (介系詞) the sweater?', ans: 'on', exp: 'spend + 金錢 + on + 物品（課本 p.123）。' },
+      { id: 'q6_47', unit: 'U6', type: 'fill', q: '47. 【填充】She paid NT$1,000 ______ (介系詞) the sweater.', ans: 'for', exp: 'pay + 金錢 + for + 物品（課本 p.123）。' },
+      { id: 'q6_48', unit: 'U6', type: 'fill', q: '48. 【填充】The abbreviation (縮寫) for "we will" is "______" (請含撇號 \').', ans: 'we\'ll', exp: '課本 p.121：we will = we\'ll。' },
+      { id: 'q6_49', unit: 'U6', type: 'fill', q: '49. 【填充】In English intonation (語調), choice questions with "or" like "Was it hot or cold?" rise on "hot" and ______ (rise / fall) on "cold".', ans: 'fall', exp: '課本 p.130 Sounds and Letters：選擇問句（A or B）前揚後降（rise on first choice, fall on last choice）。' },
+      { id: 'q6_50', unit: 'U6', type: 'choice', q: '50. Ivy won\'t wear jeans this afternoon. She ______ a skirt.', opts: ['(A) wears', '(B) wore', '(C) will wear', '(D) is wear'], ans: 2, exp: '課本 p.120 原句：this afternoon 表未來時間，用 will wear。' },
+      { id: 'q6_51', unit: 'U6', type: 'choice', q: '51. Look at the dark clouds in the sky! It ______ rain soon.', opts: ['(A) is going to', '(B) going to', '(C) will be', '(D) was going to'], ans: 0, exp: '有明顯跡象顯示即將發生某事，常用 be going to + 原形動詞。' },
+      { id: 'q6_52', unit: 'U6', type: 'choice', q: '52. What ______ a funny sweater! She\'ll look like a walking Christmas tree.', opts: ['(A) a', '(B) an', '(C) the', '(D) /'], ans: 0, exp: '課本 p.115 感嘆句原句：What a funny sweater!' },
+      { id: 'q6_53', unit: 'U6', type: 'choice', q: '53. My family and I ______ to Taichung by train tomorrow.', opts: ['(A) go', '(B) went', '(C) will go', '(D) going'], ans: 2, exp: '課本 p.116 原句：tomorrow 表未來，用 will go。' },
+      { id: 'q6_54', unit: 'U6', type: 'choice', q: '54. Ashley is wearing a hat, a skirt, and a ______ because it\'s cold.', opts: ['(A) coat', '(B) shorts', '(C) socks', '(D) glasses'], ans: 0, exp: '課本 p.118 原句：Ashley is wearing a hat, a skirt, and a coat.' },
+      { id: 'q6_55', unit: 'U6', type: 'choice', q: '55. I spent an hour ______ for gloves at another department store yesterday.', opts: ['(A) look', '(B) looking', '(C) to look', '(D) looked'], ans: 1, exp: '課本 p.116 原句：spend + 時間 + V-ing → spent an hour looking for gloves。' },
+      { id: 'q6_56', unit: 'U6', type: 'choice', q: '56. Don\'t spend that much money ______ a sweater. You can save some money.', opts: ['(A) on', '(B) in', '(C) at', '(D) to'], ans: 0, exp: '課本 p.115 原句：spend ... money on a sweater。' },
+      { id: 'q6_57', unit: 'U6', type: 'choice', q: '57. A: How long does it take to get to Taichung by train?  B: It ______ about two hours.', opts: ['(A) costs', '(B) spends', '(C) takes', '(D) pays'], ans: 2, exp: '課本 p.116 原句：It takes about two hours.' },
+      { id: 'q6_58', unit: 'U6', type: 'choice', q: '58. Which item CANNOT be counted with "a pair of"?', opts: ['(A) jeans', '(B) glasses', '(C) sweater', '(D) sneakers'], ans: 2, exp: 'sweater（毛衣）是一件（a sweater），不是成雙的，不可用 a pair of。' },
+      { id: 'q6_59', unit: 'U6', type: 'choice', q: '59. ______ to buy cheap clothes, fast fashion companies use cheap workers and polyester.', opts: ['(A) Make', '(B) Making', '(C) To make', '(D) Made'], ans: 2, exp: '課本 p.129 原句：To make cheap clothes（不定詞片語放句首表「為了…」的目的）。' },
+      { id: 'q6_60', unit: 'U6', type: 'choice', q: '60. By ______ cheap workers and polyester, it doesn\'t cost much for those companies.', opts: ['(A) use', '(B) using', '(C) used', '(D) to use'], ans: 1, exp: '課本 p.128 原句：介系詞 By 後面接動名詞 V-ing → By using...（藉由使用…）。' },
+
+      // --- 三、課文對話、快時尚閱讀與購物練習閱讀測驗（61~82題） ---
+      { id: 'q6_61', unit: 'U6', type: 'choice', q: '61. 【Dialogue p.115】Why didn\'t Jamie buy the NT$500 funny sweater for Kim?', opts: ['(A) Because it was too small for Kim.', '(B) Because Cody had a funny sweater at home and offered to give it to Kim so Jamie could save money.', '(C) Because the store didn\'t take cash.', '(D) Because Kim didn\'t like green.'], ans: 1, exp: '課本 p.115：Cody 說他家裡有一件滑稽的毛衣可以給 Kim，讓 Jamie 省點錢。' },
+      { id: 'q6_62', unit: 'U6', type: 'choice', q: '62. 【Dialogue p.116】What did Jamie buy for his grandpa at the department store, and how much was the total?', opts: ['(A) A coat; NT$1,000.', '(B) Two pairs of gloves; NT$510.', '(C) One pair of sneakers; NT$500.', '(D) A sweater and a hat; NT$490.'], ans: 1, exp: '課本 p.116：Jamie 買了兩副特價手套（I\'ll take two pairs），結帳總金額為 NT$510，付一千元找零 490 元。' },
+      { id: 'q6_63', unit: 'U6', type: 'choice', q: '63. 【Dialogue p.116】Where does Jamie\'s grandpa live, and how will Jamie\'s family go there tomorrow?', opts: ['(A) In Taipei; by bus.', '(B) In Taichung; by train.', '(C) In Kaohsiung; by car.', '(D) In London; by plane.'], ans: 1, exp: '課本 p.116：He lives in Taichung now. My family and I will go to his place by train tomorrow.' },
+      { id: 'q6_64', unit: 'U6', type: 'choice', q: '64. 【Reading p.125】When you spend NT$600 on a T-shirt, who gets the MOST money (50%)?', opts: ['(A) The factory workers.', '(B) The manufacturer.', '(C) The retailer.', '(D) The polyester company.'], ans: 2, exp: '課本 p.125 圖表：retailer（零售商）佔 50%，manufacturer（製造商）佔 35%，factory workers（工廠工人）只佔 5%。' },
+      { id: 'q6_65', unit: 'U6', type: 'choice', q: '65. 【Reading p.125】In the NT$600 T-shirt chart, what percentage (百分比) of the money goes to the factory workers?', opts: ['(A) 50%', '(B) 35%', '(C) 10%', '(D) 5%'], ans: 3, exp: '課本 p.125 圖表：工廠工人僅分得 5%（約 NT$30）。' },
+      { id: 'q6_66', unit: 'U6', type: 'choice', q: '66. 【Reading p.129 第1題】Which can be another good title for "The Ugly Truth Behind Beautiful Clothes"?', opts: ['(A) The Trouble with Fast Fashion', '(B) Different Ways to Use Polyester', '(C) The Good Things About Cheap Clothes', '(D) How to Make Your Own Clothes'], ans: 0, exp: '課本 p.129 After You Read A-1 正解 (A)：文章主要揭露快時尚背後的勞工與環境問題（The Trouble with Fast Fashion）。' },
+      { id: 'q6_67', unit: 'U6', type: 'choice', q: '67. 【Reading p.129 第2題】What does "this" mean in "However, this is bad for the workers and the environment"?', opts: ['(A) Selling clothes at low prices.', '(B) Not buying clothes from fast fashion companies.', '(C) Using cheap workers and polyester to make clothes.', '(D) Washing clothes with cold water.'], ans: 2, exp: '課本 p.129 After You Read A-2 正解 (C)：指前一句「使用廉價勞工與聚酯纖維來製造衣服」。' },
+      { id: 'q6_68', unit: 'U6', type: 'choice', q: '68. 【Reading p.127】How much does a worker in some countries make for an hour\'s work according to the reading?', opts: ['(A) About 250 NT dollars.', '(B) About 2.5 NT dollars.', '(C) About 50 NT dollars.', '(D) About 600 NT dollars.'], ans: 1, exp: '課本 p.127：In some countries, a worker makes only about 2.5 NT dollars for an hour\'s work.' },
+      { id: 'q6_69', unit: 'U6', type: 'choice', q: '69. 【Reading p.127】How does polyester in cheap clothes hurt the environment?', opts: ['(A) It makes clothes too heavy to carry.', '(B) It comes off the clothes little by little when you wash them, and goes into the sea.', '(C) It burns easily in the sun.', '(D) It turns water into ice.'], ans: 1, exp: '課本 p.127：洗衣服時聚酯纖維會一點一點脫落，最後流入海洋傷害環境。' },
+      { id: 'q6_70', unit: 'U6', type: 'choice', q: '70. 【Reading p.128–129】What does the author advise us to do before buying clothes from a fast fashion company?', opts: ['(A) Buy as many clothes as possible while they are cheap.', '(B) Stop for a second and think: "Do I really need them?" (or buy fewer clothes / wear second-hand clothes)', '(C) Throw away all old clothes every month.', '(D) Only buy clothes made of polyester.'], ans: 1, exp: '課本 p.128–129：購買前先停下來思考自己是否真的需要，並可減少購買或穿二手衣。' },
+      { id: 'q6_71', unit: 'U6', type: 'choice', q: '71. 【Listening Exercise p.132 B-1】Clerk asks: "How would you like to pay?" Which is the best response?', opts: ['(A) By card, please.', '(B) That\'s all, thanks.', '(C) I will pay for your new shirt.', '(D) It costs 500 dollars.'], ans: 0, exp: '課本 p.132 B-1 正解 (A)：問付款方式，回答 By card, please.（刷卡）或 In cash.（付現）。' },
+      { id: 'q6_72', unit: 'U6', type: 'choice', q: '72. 【Listening Exercise p.132 B-2】Someone asks: "How long does it take to get to the train station?" Which is the best response?', opts: ['(A) I\'m going to buy a skirt.', '(B) Around twenty minutes.', '(C) I usually spend an hour there.', '(D) By metro.'], ans: 1, exp: '課本 p.132 B-2 正解 (B)：問需要花多少時間，回答 Around twenty minutes.（大約二十分鐘）。' },
+      { id: 'q6_73', unit: 'U6', type: 'choice', q: '73. 【Reading Exercise p.133 第1題】According to the reading on page 133, what is the FIRST tip to stop buying unnecessary things?', opts: ['(A) Only buy things on sale.', '(B) Always think before you buy ("Do I need it, or do I want it?").', '(C) Never buy things at the store.', '(D) Remember to check the price.'], ans: 1, exp: '課本 p.133 第 1 題正解 (B)：First, always think before you buy.' },
+      { id: 'q6_74', unit: 'U6', type: 'choice', q: '74. 【Reading Exercise p.133 第2題】What is the SECOND tip to save money while shopping?', opts: ['(A) Shopping with a list.', '(B) Not having cash with you.', '(C) Writing down cheap things.', '(D) Borrowing money from others.'], ans: 0, exp: '課本 p.133 第 2 題正解 (A)：Second, make a shopping list before you go. Shopping with a list will keep you from buying unnecessary things.' },
+      { id: 'q6_75', unit: 'U6', type: 'choice', q: '75. 【Reading Exercise p.133 第3題】What is the "30-day-rule" in the reading on page 133?', opts: ['(A) Ask 30 people before you buy something.', '(B) Wait around a month (30 days) before you buy it to see if you still want it.', '(C) Stop by 30 other stores.', '(D) Look at it for 30 seconds.'], ans: 1, exp: '課本 p.133 第 3 題正解 (B)：30 天法則是指看到很想買的東西時，先等大約一個月（wait around a month），也許過段時間就不想買了。' },
+      { id: 'q6_76', unit: 'U6', type: 'fill', q: '76. 【填充】Most fast fashion companies use ______ (聚酯纖維，9個字母) to make clothes because it is cheap.', ans: 'polyester', exp: '課本 p.127：polyester 聚酯纖維。' },
+      { id: 'q6_77', unit: 'U6', type: 'fill', q: '77. 【填充】To reduce the impact of fast fashion, we can buy fewer clothes or wear ______-hand clothes (二手的).', ans: 'second', exp: '課本 p.129：second-hand clothes 二手衣。' },
+      { id: 'q6_78', unit: 'U6', type: 'choice', q: '78. In the reading "The Ugly Truth Behind Beautiful Clothes," why do fast fashion companies move factories to countries like India?', opts: ['(A) For cheap workers.', '(B) For better weather.', '(C) For more tourists.', '(D) For expensive cotton.'], ans: 0, exp: '課本 p.127：They move factories to countries like India for cheap workers.' },
+      { id: 'q6_79', unit: 'U6', type: 'choice', q: '79. What does "what\'s more" do in a paragraph according to Reading Clue (p.127)?', opts: ['(A) It shows an opposite idea (轉折).', '(B) It adds more information supporting the same point (遞進補充).', '(C) It tells the end of a story.', '(D) It asks a question.'], ans: 1, exp: '課本 p.127 Reading Clue：what\'s more（而且）用來連接前後意思相近的句子，補充更多支持論點的資訊。' },
+      { id: 'q6_80', unit: 'U6', type: 'choice', q: '80. Which of the following is a "manufacturer" (課本 p.125)?', opts: ['(A) A person or company that makes goods in a factory.', '(B) A person who buys a T-shirt in a shop.', '(C) A pilot who flies a plane.', '(D) A clerk at a hotel.'], ans: 0, exp: 'manufacturer (n.) 製造商（課本 p.125）。' },
+      { id: 'q6_81', unit: 'U6', type: 'choice', q: '81. Which of the following is a "retailer" (課本 p.125)?', opts: ['(A) A shop or business that sells goods directly to customers.', '(B) A worker on a farm.', '(C) A teacher at school.', '(D) A bus driver.'], ans: 0, exp: 'retailer (n.) 零售商（課本 p.125）。' },
+      { id: 'q6_82', unit: 'U6', type: 'fill', q: '82. 【填充】In the dialogue, Jamie paid NT$1,000 for two pairs of gloves that cost NT$510, so he got NT$______ back as change.', ans: '490', exp: '1000 - 510 = 490。' },
+
+      // ================= Review 3 ＋ Halloween ＋ 綠野仙蹤漫畫 共 82 題 =================
+      // --- 一、Review 3 綜合複習（花費動詞、衣物穿搭、街區位置，1~26題） ---
+      { id: 'qE_01', unit: 'EXT', type: 'choice', q: '1. 【Review 3 p.134】Dylan: I was there yesterday. It ______ me an hour to get a chocolate cake.', opts: ['(A) cost', '(B) spent', '(C) took', '(D) paid'], ans: 2, exp: '課本 p.134 原題：It + took + 人 + 時間 + to V。' },
+      { id: 'qE_02', unit: 'EXT', type: 'choice', q: '2. 【Review 3 p.134】Demi: Really? How much did you ______ for that chocolate cake?', opts: ['(A) cost', '(B) spend', '(C) take', '(D) pay'], ans: 3, exp: '課本 p.134 原題：人 + pay + 金錢 + for 物品。' },
+      { id: 'qE_03', unit: 'EXT', type: 'choice', q: '3. 【Review 3 p.134】Dylan: The chocolate cake ______ me two hundred dollars.', opts: ['(A) cost', '(B) spent', '(C) took', '(D) paid'], ans: 0, exp: '課本 p.134 原題：物品 + cost + 人 + 金錢（過去式同形 cost）。' },
+      { id: 'qE_04', unit: 'EXT', type: 'choice', q: '4. 【Review 3 p.134】Demi: I can\'t believe that. Why did you ______ so much time and money on a chocolate cake?', opts: ['(A) cost', '(B) spend', '(C) take', '(D) pay'], ans: 1, exp: '課本 p.134 原題：同時花費「時間與金錢」在某事物上（on + 物品），只能用 spend！' },
+      { id: 'qE_05', unit: 'EXT', type: 'choice', q: '5. 【Review 3 p.135】It is spring. Carter is going on a hike with friends later. What is the best outfit (穿搭) for him?', opts: ['(A) A heavy coat and a tie.', '(B) A T-shirt, shorts, a cap, and sneakers.', '(C) A long dress and high heels.', '(D) Only a belt and gloves.'], ans: 1, exp: '課本 p.135 Self Check B-1：春天和朋友去健行，最適合穿 T-shirt、短褲、棒球帽與球鞋。' },
+      { id: 'qE_06', unit: 'EXT', type: 'choice', q: '6. 【Review 3 p.135】Alice is going to a dinner party. It\'ll be very cold tonight. What should she wear?', opts: ['(A) Shorts and a T-shirt.', '(B) A dress, a coat, and a hat.', '(C) Only socks and a cap.', '(D) Jeans and a baseball cap.'], ans: 1, exp: '課本 p.135 Self Check B-2：晚上要去晚宴且天氣很冷，適合穿洋裝（dress）、外套（coat）和帽子（hat）。' },
+      { id: 'qE_07', unit: 'EXT', type: 'choice', q: '7. 【Review 3 p.136 地圖】"The bank and the video shop are across from the train station." Where is the bank?', opts: ['(A) Next to the video shop, across from the train station.', '(B) Between the library and the supermarket.', '(C) On the corner of Santa Road and Angel Street.', '(D) Next to the bookstore.'], ans: 0, exp: '課本 p.136 II. Locations 第 1 題：bank (d) 在 video shop 旁邊、train station 對面。' },
+      { id: 'qE_08', unit: 'EXT', type: 'choice', q: '8. 【Review 3 p.136 地圖】"The fire station is on the corner of Santa Road and Angel Street, and the post office is next to it." Which letter is the post office?', opts: ['(A) a', '(B) c', '(C) e', '(D) f'], ans: 3, exp: '課本 p.136 II. Locations 第 2 題：f 緊鄰 Fire Station，即 post office。' },
+      { id: 'qE_09', unit: 'EXT', type: 'choice', q: '9. 【Review 3 p.136 地圖】"The temple is between the library and the supermarket." Which letter is the temple?', opts: ['(A) a', '(B) b', '(C) c', '(D) d'], ans: 0, exp: '課本 p.136 II. Locations 第 3 題：a 在 Library 與 b (Supermarket) 之間，即 temple。' },
+      { id: 'qE_10', unit: 'EXT', type: 'choice', q: '10. 【Review 3 p.136 地圖】"There is a restaurant next to the movie theater." Which letter is the movie theater?', opts: ['(A) b', '(B) c', '(C) e', '(D) f'], ans: 1, exp: '課本 p.136 II. Locations 第 4 題：c 在 Restaurant 旁邊，即 movie theater。' },
+      { id: 'qE_11', unit: 'EXT', type: 'choice', q: '11. 【Review 3 p.136 地圖】"The hospital is not across from the bookstore; it\'s next to it." Which letter is the hospital?', opts: ['(A) a', '(B) d', '(C) e', '(D) f'], ans: 2, exp: '課本 p.136 II. Locations 第 5 題：e 在 Bookstore 旁邊，即 hospital。' },
+      { id: 'qE_12', unit: 'EXT', type: 'choice', q: '12. Yuki ______ NT$990 on the sunglasses last weekend.', opts: ['(A) cost', '(B) spent', '(C) took', '(D) paid'], ans: 1, exp: '課本 p.134 Recap：人 + spent + 金額 + on + 物品。' },
+      { id: 'qE_13', unit: 'EXT', type: 'choice', q: '13. It ______ Yuki NT$990 to buy the sunglasses.', opts: ['(A) cost', '(B) spent', '(C) took', '(D) paid'], ans: 0, exp: '課本 p.134 Recap：It + cost + 人 + 金額 + to buy 物品（注意：主詞為 It 且受詞為「金額」時用 cost；受詞為「時間」時用 took）。' },
+      { id: 'qE_14', unit: 'EXT', type: 'choice', q: '14. Yuki ______ NT$990 for the sunglasses.', opts: ['(A) cost', '(B) spent', '(C) took', '(D) paid'], ans: 3, exp: '課本 p.134 Recap：人 + paid + 金額 + for + 物品。' },
+      { id: 'qE_15', unit: 'EXT', type: 'choice', q: '15. It ______ Yuki two hours to shop for the sunglasses.', opts: ['(A) cost', '(B) spent', '(C) took', '(D) paid'], ans: 2, exp: '課本 p.134 Recap：It + took + 人 + 時間 + to V。' },
+      { id: 'qE_16', unit: 'EXT', type: 'fill', q: '16. 【填充】The sunglasses ______ (花費，過去式) Yuki NT$990.', ans: 'cost', exp: '課本 p.134：物品當主詞，花費金錢用 cost（三態同形）。' },
+      { id: 'qE_17', unit: 'EXT', type: 'fill', q: '17. 【填充】Yuki spent two hours ______ (shop) at the store.', ans: 'shopping', exp: '課本 p.134：spend + 時間 + V-ing（重複字尾 p 加 ing → shopping）。' },
+      { id: 'qE_18', unit: 'EXT', type: 'choice', q: '18. Which clothing item is usually worn around the neck with a formal shirt?', opts: ['(A) A tie.', '(B) A belt.', '(C) Shorts.', '(D) Socks.'], ans: 0, exp: 'tie 領帶，通常搭配正式襯衫繫在領口。' },
+      { id: 'qE_19', unit: 'EXT', type: 'choice', q: '19. Which word means "牛仔褲" in English?', opts: ['(A) shorts', '(B) jeans', '(C) skirt', '(D) coat'], ans: 1, exp: 'jeans 牛仔褲（課本 p.135 #15）。' },
+      { id: 'qE_20', unit: 'EXT', type: 'choice', q: '20. If you want to buy medicine or see a doctor, where should you go?', opts: ['(A) To a hospital.', '(B) To a video shop.', '(C) To a bookstore.', '(D) To a fire station.'], ans: 0, exp: 'hospital 醫院。' },
+      { id: 'qE_21', unit: 'EXT', type: 'choice', q: '21. A: Excuse me. Where is the train station?  B: It\'s ______ from the bank.', opts: ['(A) between', '(B) next', '(C) across', '(D) corner'], ans: 2, exp: 'across from 在…對面。' },
+      { id: 'qE_22', unit: 'EXT', type: 'choice', q: '22. How much time did you ______ doing your English homework last night?', opts: ['(A) cost', '(B) spend', '(C) take', '(D) pay'], ans: 1, exp: '主詞為 you（人），後面有 V-ing（doing），動詞用 spend。' },
+      { id: 'qE_23', unit: 'EXT', type: 'choice', q: '23. How much did it ______ to fix your bicycle?', opts: ['(A) cost', '(B) spend', '(C) take', '(D) pay'], ans: 0, exp: '主詞為 it 且問金額（How much），助動詞 did 後接原形動詞 cost。' },
+      { id: 'qE_24', unit: 'EXT', type: 'choice', q: '24. Did you ______ by cash or by credit card?', opts: ['(A) cost', '(B) spend', '(C) take', '(D) pay'], ans: 3, exp: '付款用 pay（助動詞 Did 後接原形動詞）。' },
+      { id: 'qE_25', unit: 'EXT', type: 'fill', q: '25. 【填充】The fire station is on the ______ (轉角) of Santa Road and Angel Street.', ans: 'corner', exp: 'on the corner of... 在…的轉角處。' },
+      { id: 'qE_26', unit: 'EXT', type: 'fill', q: '26. 【填充】My dad bought a new pair of ______ (眼鏡) because his old ones were broken.', ans: 'glasses', exp: '課本 p.118 & p.168：glasses 眼鏡。' },
+
+      // --- 二、Culture & Festival：Halloween 萬聖節文化與單字（27~48題） ---
+      { id: 'qE_27', unit: 'EXT', type: 'choice', q: '27. 【Halloween p.137】When does Halloween fall every year?', opts: ['(A) On October 31.', '(B) On December 25.', '(C) On January 1.', '(D) On November 11.'], ans: 0, exp: '課本 p.137：Halloween falls on October 31.' },
+      { id: 'qE_28', unit: 'EXT', type: 'choice', q: '28. 【Halloween p.137】What do children put on when they go trick-or-treating?', opts: ['(A) A school uniform.', '(B) A mask or a costume.', '(C) A business suit and a tie.', '(D) Swimwear.'], ans: 1, exp: '課本 p.137：They put on a mask or a costume and go door to door to ask for candy.' },
+      { id: 'qE_29', unit: 'EXT', type: 'choice', q: '29. 【Halloween p.137】What does "go trick-or-treating" mean?', opts: ['(A) 去海邊衝浪', '(B) 挨家挨戶要糖果（不給糖就搗蛋）', '(C) 在家裡寫功課', '(D) 去百貨公司買冬衣'], ans: 1, exp: '課本 p.137–138：go trick-or-treating 不給糖就搗蛋（go door to door to ask for candy）。' },
+      { id: 'qE_30', unit: 'EXT', type: 'choice', q: '30. 【Halloween p.137】How do people make a jack-o\'-lantern?', opts: ['(A) Get a watermelon and paint it blue.', '(B) Get a pumpkin and cut out (carve) eyes, a nose, and a mouth.', '(C) Buy a paper lantern at a bookstore.', '(D) Put candy inside a shoe.'], ans: 1, exp: '課本 p.137 & p.139：Get a pumpkin and cut out (carve) eyes, a nose, and a mouth.' },
+      { id: 'qE_31', unit: 'EXT', type: 'choice', q: '31. 【Halloween p.137】Where do people usually put jack-o\'-lanterns on Halloween?', opts: ['(A) Under the bed.', '(B) At the front door.', '(C) In the swimming pool.', '(D) Inside the refrigerator.'], ans: 1, exp: '課本 p.137：People like to put jack-o\'-lanterns at the front door.' },
+      { id: 'qE_32', unit: 'EXT', type: 'choice', q: '32. 【Halloween p.138】Why do some people enjoy going to a haunted house on Halloween?', opts: ['(A) Because they want to buy cheap clothes.', '(B) Because they enjoy those scary moments inside.', '(C) Because they want to see Shakespeare\'s play.', '(D) Because they can take a boat ride there.'], ans: 1, exp: '課本 p.138：Going to a haunted house is also a popular activity. Some people just enjoy those scary moments inside.' },
+      { id: 'qE_33', unit: 'EXT', type: 'choice', q: '33. What is the singular (單數) form of the noun "children"?', opts: ['(A) childs', '(B) child', '(C) childes', '(D) children'], ans: 1, exp: '課本 p.138 & 單字表：children（兒童，複數）的單數為 child。' },
+      { id: 'qE_34', unit: 'EXT', type: 'choice', q: '34. Get a pumpkin, and then ______ eyes, a nose, and a mouth.', opts: ['(A) cut out', '(B) take off', '(C) get off', '(D) come off'], ans: 0, exp: '課本 p.138 & 單字表：cut out 割出；切出。' },
+      { id: 'qE_35', unit: 'EXT', type: 'choice', q: '35. The boy stopped and thought for a ______ before he jumped down the stairs.', opts: ['(A) moment', '(B) pumpkin', '(C) ghost', '(D) doorbell'], ans: 0, exp: '課本單字表例句：moment (n.) 時刻；片刻（for a moment 一會兒）。' },
+      { id: 'qE_36', unit: 'EXT', type: 'choice', q: '36. 【Halloween Song p.139】In the Halloween song, which creatures are NOT mentioned in "Witches, ghosts, scary monsters!"?', opts: ['(A) Witches (女巫)', '(B) Ghosts (鬼)', '(C) Scary monsters (可怕的怪物)', '(D) Cute puppies (可愛的小狗)'], ans: 3, exp: '課本 p.139 歌詞：Witches, ghosts, scary monsters! (Growl!)。' },
+      { id: 'qE_37', unit: 'EXT', type: 'choice', q: '37. 【Halloween Song p.139】In the song, what do children ring before saying "Trick or treat!"?', opts: ['(A) The telephone.', '(B) Your doorbell.', '(C) Big Ben.', '(D) A bicycle bell.'], ans: 1, exp: '課本 p.139 歌詞：We\'ll ring your doorbell and say, "Trick or treat!"（doorbell 門鈴）。' },
+      { id: 'qE_38', unit: 'EXT', type: 'choice', q: '38. What does the verb "carve" mean in "We\'ll carve a pumpkin"?', opts: ['(A) 雕刻', '(B) 煮湯', '(C) 丟掉', '(D) 種植'], ans: 0, exp: '課本 p.139 單字：carve (v.) 雕刻。' },
+      { id: 'qE_39', unit: 'EXT', type: 'choice', q: '39. What does "scary" mean in "enjoy those scary moments"?', opts: ['(A) 滑稽的', '(B) 嚇人的；恐怖的', '(C) 昂貴的', '(D) 迷路的'], ans: 1, exp: '課本 p.138 單字：scary (adj.) 嚇人的。' },
+      { id: 'qE_40', unit: 'EXT', type: 'choice', q: '40. Making jack-o\'-lanterns ______ fun, too. (注意主詞為動名詞片語)', opts: ['(A) is', '(B) are', '(C) were', '(D) am'], ans: 0, exp: '課本 p.137 原句：動名詞片語 "Making jack-o\'-lanterns" 當主詞視為單數，動詞用 is。' },
+      { id: 'qE_41', unit: 'EXT', type: 'fill', q: '41. 【填充】Halloween falls on ______ 31 every year. (填月份英文，首字母大寫)', ans: 'October', exp: '課本 p.137：October 31（十月三十一日）。' },
+      { id: 'qE_42', unit: 'EXT', type: 'fill', q: '42. 【填充】On Halloween, kids wear a mask or a ______ (道具服，7個字母) and go trick-or-treating.', ans: 'costume', exp: '課本 p.137–138：costume 道具服。' },
+      { id: 'qE_43', unit: 'EXT', type: 'fill', q: '43. 【填充】A spooky house with ghosts inside is called a ______ house (鬼屋，7個字母).', ans: 'haunted', exp: '課本 p.138：haunted house 鬼屋。' },
+      { id: 'qE_44', unit: 'EXT', type: 'choice', q: '44. "Give us something yummy and sweet!" What does "yummy" mean?', opts: ['(A) 好吃的；美味的', '(B) 苦澀的', '(C) 昂貴的', '(D) 醜陋的'], ans: 0, exp: 'yummy 美味的、好吃的。' },
+      { id: 'qE_45', unit: 'EXT', type: 'choice', q: '45. "Cause tonight we\'re scaring everyone." Here, "Cause" is short for ______.', opts: ['(A) because (因為)', '(B) excuse', '(C) cost', '(D) cash'], ans: 0, exp: '課本 p.139 單字：cause 在口語與歌詞中常作 because（因為）的縮寫。' },
+      { id: 'qE_46', unit: 'EXT', type: 'choice', q: '46. Which word means "猜測" in "Children, guess what?"', opts: ['(A) guess', '(B) growl', '(C) knock', '(D) ring'], ans: 0, exp: '課本 p.139 單字：guess 猜測。' },
+      { id: 'qE_47', unit: 'EXT', type: 'choice', q: '47. On Halloween, children go door to door to ______ candy.', opts: ['(A) ask for', '(B) take off', '(C) get off', '(D) come off'], ans: 0, exp: '課本 p.137：ask for candy 要糖果。' },
+      { id: 'qE_48', unit: 'EXT', type: 'fill', q: '48. 【填充】People carve a ______ (南瓜，7個字母) to make a jack-o\'-lantern.', ans: 'pumpkin', exp: '課本 p.137–138：pumpkin 南瓜。' },
+
+      // --- 三、Comics《The Wonderful Wizard of Oz》綠野仙蹤漫畫（49~82題） ---
+      { id: 'qE_49', unit: 'EXT', type: 'choice', q: '49. 【Wizard of Oz p.140–141】Where did Dorothy live before the twister carried her house away?', opts: ['(A) In London.', '(B) In Kansas.', '(C) In Taichung.', '(D) In Oz Castle.'], ans: 1, exp: '課本 p.140–141：Dorothy 與叔叔嬸嬸原本住在美國堪薩斯州（Kansas）的農場上。' },
+      { id: 'qE_50', unit: 'EXT', type: 'choice', q: '50. 【Wizard of Oz p.141】What carried Dorothy\'s house into the Land of Oz?', opts: ['(A) A big ship.', '(B) A twister (龍捲風).', '(C) A flying monkey.', '(D) A train.'], ans: 1, exp: '課本 p.141：Oh, no! A twister! Let\'s hide in the house.（twister 龍捲風）。' },
+      { id: 'qE_51', unit: 'EXT', type: 'choice', q: '51. 【Wizard of Oz p.142】How did Dorothy accidentally kill the Wicked Witch of the East?', opts: ['(A) She threw water on her.', '(B) Her house fell from the sky and landed on the witch.', '(C) She used a magic sword.', '(D) Toto bit the witch.'], ans: 1, exp: '課本 p.142：When your house fell from the sky, it landed on the witch and killed her.' },
+      { id: 'qE_52', unit: 'EXT', type: 'choice', q: '52. 【Wizard of Oz p.143】What gift did the Good Witch of the North give Dorothy before she left?', opts: ['(A) A magic umbrella.', '(B) The Wicked Witch of the East\'s magic shoes.', '(C) A golden crown.', '(D) A bottle of oil.'], ans: 1, exp: '課本 p.143：Before you go, put on these shoes. The witch\'s shoes have magic.' },
+      { id: 'qE_53', unit: 'EXT', type: 'choice', q: '53. 【Wizard of Oz p.143】Which road did Dorothy follow to find the Wizard of Oz?', opts: ['(A) The Yellow Road.', '(B) Piccadilly Road.', '(C) Spring Road.', '(D) Red Sun Street.'], ans: 0, exp: '課本 p.143：Follow the Yellow Road. The Wizard\'s castle is at the end.' },
+      { id: 'qE_54', unit: 'EXT', type: 'choice', q: '54. 【Wizard of Oz p.143–144】Who was the FIRST friend Dorothy met on the Yellow Road, and what did he want?', opts: ['(A) The Tin Man; he wanted a heart.', '(B) The Scarecrow; he wanted a brain to think.', '(C) The Lion; he wanted courage.', '(D) The Wizard; he wanted an umbrella.'], ans: 1, exp: '課本 p.143–144：第一個遇到的是稻草人（Scarecrow），他想要一個頭腦（a brain）來思考。' },
+      { id: 'qE_55', unit: 'EXT', type: 'choice', q: '55. 【Wizard of Oz p.143】What kind of worms were eating up all the corn in the Scarecrow\'s field?', opts: ['(A) Fall armyworms (秋行軍蟲).', '(B) Silkworms.', '(C) Earthworms.', '(D) Bookworms.'], ans: 0, exp: '課本 p.143：It\'s a fall armyworm. These worms come out after June and eat up all the corn.' },
+      { id: 'qE_56', unit: 'EXT', type: 'choice', q: '56. 【Wizard of Oz p.145】Why couldn\'t the Tin Man move when Dorothy and the Scarecrow found him?', opts: ['(A) Because he was sleeping.', '(B) Because it rained while he was chopping a tree, and he was rusted all over.', '(C) Because his shoes were too heavy.', '(D) Because he was afraid of crows.'], ans: 1, exp: '課本 p.145：I was chopping this tree when it started to rain. You\'re rusted all over.（rusted 生鏽的）。' },
+      { id: 'qE_57', unit: 'EXT', type: 'choice', q: '57. 【Wizard of Oz p.145】How did Dorothy and the Scarecrow help the Tin Man move again?', opts: ['(A) They used oil on him.', '(B) They threw water on him.', '(C) They gave him a new axe.', '(D) They carried him on their backs.'], ans: 0, exp: '課本 p.145：Let\'s use this oil.（用油潤滑生鏽的關節）。' },
+      { id: 'qE_58', unit: 'EXT', type: 'choice', q: '58. 【Wizard of Oz p.145】What did the Tin Man want to ask the Wizard of Oz for?', opts: ['(A) A brain.', '(B) A heart (so he can feel).', '(C) Courage.', '(D) A new hat.'], ans: 1, exp: '課本 p.145：Isn\'t it sad to feel nothing? I want a heart.' },
+      { id: 'qE_59', unit: 'EXT', type: 'choice', q: '59. 【Wizard of Oz p.146】What was the Lion\'s problem, and what did he want from the Wizard?', opts: ['(A) He was a timid lion and wanted courage (膽量／勇氣).', '(B) He couldn\'t run fast and wanted magic shoes.', '(C) He was rusted and wanted oil.', '(D) He wanted to go back to Kansas.'], ans: 0, exp: '課本 p.146：You\'re a timid lion. C-c-c-can he give me courage?（timid 膽小的；courage 膽量）。' },
+      { id: 'qE_60', unit: 'EXT', type: 'choice', q: '60. 【Wizard of Oz p.147】What task did the Wizard of Oz ask Dorothy and her friends to do before he would help them?', opts: ['(A) Bring him a pumpkin from Kansas.', '(B) Get him the umbrella of the Wicked Witch of the West.', '(C) Build him a new castle.', '(D) Sing a Halloween song.'], ans: 1, exp: '課本 p.147：I can help, but first get me the umbrella of the Wicked Witch of the West.' },
+      { id: 'qE_61', unit: 'EXT', type: 'choice', q: '61. 【Wizard of Oz p.148】What was the Wicked Witch of the West\'s weakness (弱點)?', opts: ['(A) She was allergic to water (對水過敏).', '(B) She was afraid of crows.', '(C) She couldn\'t see in the dark.', '(D) She was allergic to oil.'], ans: 0, exp: '課本 p.148：AH! I\'m allergic to water!（allergic 過敏的）。' },
+      { id: 'qE_62', unit: 'EXT', type: 'choice', q: '62. 【Wizard of Oz p.148】How did Dorothy defeat (打敗) the Wicked Witch of the West?', opts: ['(A) She threw water on the witch.', '(B) She hit the witch with a broom.', '(C) She dropped a house on her.', '(D) She used a magic wand.'], ans: 0, exp: '課本 p.148：桃樂絲潑水在西方壞女巫身上，女巫對水過敏而融化消失。' },
+      { id: 'qE_63', unit: 'EXT', type: 'choice', q: '63. 【Wizard of Oz p.149】Why did the Wizard of Oz say "I don\'t need to give you a brain, a heart, or courage"?', opts: ['(A) Because he ran out of magic.', '(B) Because Scarecrow, Tin Man, and Lion already showed those qualities during their journey.', '(C) Because they forgot to bring the umbrella.', '(D) Because he was a liar and didn\'t want to help.'], ans: 1, exp: '課本 p.149：稻草人很聰明（smart）、錫人為獅子哭泣證明有愛心（have a heart）、獅子打敗女巫證明很勇敢（brave），他們早已擁有這些特質！' },
+      { id: 'qE_64', unit: 'EXT', type: 'choice', q: '64. 【Wizard of Oz p.149】How did Dorothy finally get back home to Kansas?', opts: ['(A) By taking a train.', '(B) By tapping her magic shoes three times.', '(C) By riding on a flying monkey.', '(D) By rowing a boat.'], ans: 1, exp: '課本 p.149：Now, Dorothy, tap your shoes three times. You\'ll get home in seconds.（tap 輕叩）。' },
+      { id: 'qE_65', unit: 'EXT', type: 'choice', q: '65. What does "We\'re not in Kansas anymore" mean in the comic (p.141)?', opts: ['(A) We are still on Uncle Henry\'s farm.', '(B) We are no longer in Kansas; we are in a strange new place.', '(C) We are going to buy cookies in Kansas.', '(D) We will never leave Kansas.'], ans: 1, exp: '課本 p.141：not... anymore 不再…。' },
+      { id: 'qE_66', unit: 'EXT', type: 'choice', q: '66. When the Scarecrow invited Dorothy to join him, he said, "I\'m in!" What does "I\'m in!" mean?', opts: ['(A) 我在屋子裡面！', '(B) 算我一份！', '(C) 我迷路了！', '(D) 你想得美！'], ans: 1, exp: '課本 p.144 單字：I\'m in! 算我一份！' },
+      { id: 'qE_67', unit: 'EXT', type: 'choice', q: '67. When the Lion fought the Wicked Witch of the West, she shouted "You wish!" What does "You wish!" mean?', opts: ['(A) 祝你好運！', '(B) 你想得美！', '(C) 算我一份！', '(D) 我的天啊！'], ans: 1, exp: '課本 p.148 單字：You wish! 你想得美！' },
+      { id: 'qE_68', unit: 'EXT', type: 'choice', q: '68. What does "My goodness!" mean when Dorothy saw a talking scarecrow (p.143)?', opts: ['(A) 我的天啊！', '(B) 沒關係！', '(C) 謝謝你！', '(D) 再見！'], ans: 0, exp: '課本 p.143 單字：My goodness! 我的天啊！' },
+      { id: 'qE_69', unit: 'EXT', type: 'choice', q: '69. "I don\'t ______ to be king of the animals. I\'m a timid lion."', opts: ['(A) deserve', '(B) destroy', '(C) chop', '(D) tap'], ans: 0, exp: '課本 p.146 單字：deserve (v.) 應得；值得。' },
+      { id: 'qE_70', unit: 'EXT', type: 'choice', q: '70. "I\'ll ______ you all and get my sister\'s shoes back!" shouted the Wicked Witch.', opts: ['(A) destroy', '(B) deserve', '(C) bring', '(D) tap'], ans: 0, exp: '課本 p.148 單字：destroy (v.) 摧毀；毀滅。' },
+      { id: 'qE_71', unit: 'EXT', type: 'choice', q: '71. "It was an ______! I didn\'t mean to land my house on your sister," said Dorothy.', opts: ['(A) accident', '(B) umbrella', '(C) oil', '(D) brain'], ans: 0, exp: '課本 p.148 單字：accident (n.) 意外。' },
+      { id: 'qE_72', unit: 'EXT', type: 'choice', q: '72. A person who does not tell the truth is a ______.', opts: ['(A) liar', '(B) wizard', '(C) lion', '(D) crow'], ans: 0, exp: '課本 p.148 單字：liar (n.) 騙子。' },
+      { id: 'qE_73', unit: 'EXT', type: 'choice', q: '73. What does the verb "chop" mean in "I was chopping this tree when it started to rain"?', opts: ['(A) 砍', '(B) 爬', '(C) 畫', '(D) 澆水'], ans: 0, exp: '課本 p.145 單字：chop (v.) 砍。' },
+      { id: 'qE_74', unit: 'EXT', type: 'choice', q: '74. "Poor you... Are you in ______?" Dorothy asked the rusted Tin Man.', opts: ['(A) pain', '(B) cash', '(C) sale', '(D) foot'], ans: 0, exp: '課本 p.145 單字：pain (n.) 疼痛；in pain 處於疼痛中。' },
+      { id: 'qE_75', unit: 'EXT', type: 'choice', q: '75. What is Dorothy\'s pet dog\'s name in "The Wonderful Wizard of Oz"?', opts: ['(A) Taco', '(B) Toto', '(C) Tom', '(D) Brad'], ans: 1, exp: '課本 p.141：Dorothy 的小狗叫 Toto。' },
+      { id: 'qE_76', unit: 'EXT', type: 'fill', q: '76. 【填充】The Scarecrow needed a ______ (頭腦，5個字母) to think.', ans: 'brain', exp: '課本 p.144：brain 腦。' },
+      { id: 'qE_77', unit: 'EXT', type: 'fill', q: '77. 【填充】The Tin Man wanted a ______ (心，5個字母) so he could feel.', ans: 'heart', exp: '課本 p.145：heart 心。' },
+      { id: 'qE_78', unit: 'EXT', type: 'fill', q: '78. 【填充】The timid Lion asked the Wizard for ______ (勇氣／膽量，7個字母).', ans: 'courage', exp: '課本 p.146：courage 膽量；勇氣。' },
+      { id: 'qE_79', unit: 'EXT', type: 'fill', q: '79. 【填充】The Wicked Witch of the West melted because she was ______ (過敏的，8個字母) to water.', ans: 'allergic', exp: '課本 p.148：allergic 過敏的。' },
+      { id: 'qE_80', unit: 'EXT', type: 'choice', q: '80. Which of the following is a black bird that was eating the Scarecrow\'s corn?', opts: ['(A) Crow (烏鴉)', '(B) Lion (獅子)', '(C) Worm (蟲)', '(D) Puppy (小狗)'], ans: 0, exp: '課本 p.144：crow 烏鴉。' },
+      { id: 'qE_81', unit: 'EXT', type: 'choice', q: '81. "I don\'t need to give you a brain because you ______ have one."', opts: ['(A) already (已經)', '(B) anymore', '(C) tonight', '(D) around'], ans: 0, exp: '課本 p.149 單字：already 已經。' },
+      { id: 'qE_82', unit: 'EXT', type: 'choice', q: '82. What is the main lesson of "The Wonderful Wizard of Oz"?', opts: ['(A) Always carry an umbrella when it rains.', '(B) Believe in yourself—the wisdom, love, and courage you look for are already inside you.', '(C) Never live on a farm in Kansas.', '(D) Magic shoes can buy anything in a store.'], ans: 1, exp: '《綠野仙蹤》核心寓意：你所尋找的智慧、愛心與勇氣，其實早就存在於你自己心中！' }
+    ];
+
+    const MATCH_PAIRS = [
+      { id: 'm5_1', unit: 'U5', left: 'on foot', right: '步行（不加 a 或 the）' },
+      { id: 'm5_2', unit: 'U5', left: 'across from', right: '在…的對面' },
+      { id: 'm5_3', unit: 'U5', left: 'the ground floor (UK)', right: '一樓（= US the first floor）' },
+      { id: 'm5_4', unit: 'U5', left: 'go sightseeing', right: '觀光；遊覽' },
+      { id: 'm5_5', unit: 'U5', left: 'around the corner', right: '即將來臨' },
+      { id: 'm5_6', unit: 'U5', left: 'get off', right: '下（車、飛機等）' },
+      { id: 'm6_1', unit: 'U6', left: 'on sale', right: '特價中' },
+      { id: 'm6_2', unit: 'U6', left: 'cost an arm and a leg', right: '極其昂貴' },
+      { id: 'm6_3', unit: 'U6', left: 'a pair of gloves', right: '一副手套' },
+      { id: 'm6_4', unit: 'U6', left: 'take off', right: '脫下（衣物、鞋子）' },
+      { id: 'mE_1', unit: 'EXT', left: 'go trick-or-treating', right: '萬聖夜不給糖就搗蛋' },
+      { id: 'mE_2', unit: 'EXT', left: 'jack-o\'-lantern', right: '萬聖節南瓜燈' }
+    ];
+
+    let selectedUnits = new Set(['U5', 'U6', 'EXT']);
+    let maskedSet = new Set(STUDY_CARDS.map(c => c.id));
+    let masteredSet = new Set();
+    let wrongIds = new Set();
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    let quizFilter = 'all';
+    let quizQueue = [];
+    let quizIdx = 0;
+    let gameSubMode = 'pair';
+    let blitzTimer = null;
+
+    function renderUnitChips() {
+      const box = document.getElementById('unitChips');
+      box.innerHTML = UNITS.map(u => {
+        const isSel = selectedUnits.has(u.id);
+        const qCnt = QUESTION_BANK.filter(q => q.unit === u.id).length;
+        return `
+          <div class="unit-chip ${isSel ? 'selected' : ''}" onclick="toggleUnit('${u.id}')">
+            <div class="check-box">${isSel ? '✓' : ''}</div>
+            <div class="unit-meta">
+              <span class="unit-name">${u.title}</span>
+              <span class="unit-sub">${u.pages} ・ 目前題庫 ${qCnt} 題</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleUnit(id) {
+      if (selectedUnits.has(id)) {
+        if (selectedUnits.size === 1) return;
+        selectedUnits.delete(id);
+      } else {
+        selectedUnits.add(id);
+      }
+      refreshAllViews();
+    }
+
+    function selectAllUnits(flag) {
+      if (flag) UNITS.forEach(u => selectedUnits.add(u.id));
+      else selectedUnits = new Set(['U5']);
+      refreshAllViews();
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['cards', 'quiz', 'match'].forEach(t => {
+        document.getElementById('view-' + t).style.display = t === tab ? 'block' : 'none';
+      });
+      if (tab === 'quiz') rebuildQuizQueue();
+      if (tab === 'match') initMatchOrBlitz();
+    }
+
+    function renderCards() {
+      const list = STUDY_CARDS.filter(c => selectedUnits.has(c.unit));
+      document.getElementById('cardCountLabel').textContent = `共 ${list.length} 張重點卡（已熟記 ${list.filter(c => masteredSet.has(c.id)).length} 張）`;
+      document.getElementById('cardsGrid').innerHTML = list.map(c => {
+        const unitObj = UNITS.find(u => u.id === c.unit);
+        const isMasked = maskedSet.has(c.id);
+        const isMastered = masteredSet.has(c.id);
+        return `
+          <div class="study-card ${isMastered ? 'mastered' : ''}">
+            <div class="card-top">
+              <span class="tag">${unitObj.id}・${c.tag}</span>
+              <button class="mini-btn" onclick="toggleMastered('${c.id}')">${isMastered ? '✅ 已熟記' : '☆ 標記熟記'}</button>
+            </div>
+            <div class="card-q">${c.q}</div>
+            <div class="card-a ${isMasked ? 'masked' : ''}" onclick="toggleCardMask('${c.id}')">${c.a.replace(/\n/g, '<br>')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCardMask(id) {
+      if (maskedSet.has(id)) maskedSet.delete(id);
+      else maskedSet.add(id);
+      renderCards();
+    }
+
+    function setAllMasked(flag) {
+      STUDY_CARDS.forEach(c => flag ? maskedSet.add(c.id) : maskedSet.delete(c.id));
+      renderCards();
+    }
+
+    function toggleMastered(id) {
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      renderCards();
+    }
+
+    function updateStats() {
+      document.getElementById('statCorrect').textContent = `答對：${totalCorrect} 題`;
+      const acc = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+      document.getElementById('statAcc').textContent = `正確率：${acc}%`;
+      document.getElementById('statWrong').textContent = `待練錯題：${wrongIds.size}`;
+    }
+
+    function setQuizFilter(f) {
+      quizFilter = f;
+      rebuildQuizQueue();
+    }
+
+    function rebuildQuizQueue() {
+      let pool = QUESTION_BANK.filter(q => selectedUnits.has(q.unit));
+      if (quizFilter === 'choice') pool = pool.filter(q => q.type === 'choice');
+      if (quizFilter === 'fill') pool = pool.filter(q => q.type === 'fill');
+      if (quizFilter === 'wrong') pool = pool.filter(q => wrongIds.has(q.id));
+      quizQueue = pool;
+      quizIdx = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const box = document.getElementById('quizBox');
+      const prog = document.getElementById('quizProgressLabel');
+      if (!quizQueue.length) {
+        prog.textContent = '目前篩選條件下沒有題目';
+        box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted)">此篩選條件目前沒有題目（例如尚未有錯題，或該單元題庫待貼入）。<br><br><button class="primary-btn" onclick="setQuizFilter('all')">切回全部題目</button></div>`;
+        return;
+      }
+      if (quizIdx >= quizQueue.length) quizIdx = 0;
+      const q = quizQueue[quizIdx];
+      const uTitle = UNITS.find(u => u.id === q.unit).title;
+      prog.textContent = `${uTitle} ｜ 第 ${quizIdx + 1} / ${quizQueue.length} 題`;
+
+      if (q.type === 'choice') {
+        box.innerHTML = `
+          <div class="quiz-question">${q.q}</div>
+          <div class="options-list">
+            ${q.opts.map((opt, idx) => `<button class="opt-btn" id="opt_${idx}" onclick="submitChoice(${idx})">${opt}</button>`).join('')}
+          </div>
+          <div id="quizFeedback"></div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="quiz-question">${q.q}</div>
+          <div class="fill-row">
+            <input class="fill-input" id="fillAnsInput" placeholder="請輸入英文單字或答案..." onkeydown="if(event.key==='Enter') submitFill()" />
+            <button class="primary-btn" onclick="submitFill()">送出答案</button>
+          </div>
+          <div id="quizFeedback"></div>
+        `;
+      }
+    }
+
+    function submitChoice(idx) {
+      const q = quizQueue[quizIdx];
+      document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+      totalAnswered++;
+      const isOk = idx === q.ans;
+      if (isOk) {
+        totalCorrect++;
+        wrongIds.delete(q.id);
+        document.getElementById('opt_' + idx).classList.add('correct');
+      } else {
+        wrongIds.add(q.id);
+        document.getElementById('opt_' + idx).classList.add('wrong');
+        document.getElementById('opt_' + q.ans).classList.add('correct');
+      }
+      updateStats();
+      showQuizFeedback(isOk, q.exp);
+    }
+
+    function submitFill() {
+      const q = quizQueue[quizIdx];
+      const input = document.getElementById('fillAnsInput');
+      if (!input || input.disabled) return;
+      const userVal = input.value.trim();
+      if (!userVal) return;
+      input.disabled = true;
+      totalAnswered++;
+      const isOk = userVal.toLowerCase() === q.ans.toLowerCase();
+      if (isOk) {
+        totalCorrect++;
+        wrongIds.delete(q.id);
+      } else {
+        wrongIds.add(q.id);
+      }
+      updateStats();
+      showQuizFeedback(isOk, `正確答案：【${q.ans}】<br>${q.exp}`);
+    }
+
+    function showQuizFeedback(isOk, exp) {
+      document.getElementById('quizFeedback').innerHTML = `
+        <div class="feedback-box" style="border-left-color:${isOk ? 'var(--green)' : 'var(--rose)'}">
+          <strong>${isOk ? '🎉 Correct! 答對了！' : '❌ 再記一下喔！'}</strong><br>${exp}
+          <div style="margin-top:12px"><button class="primary-btn" onclick="nextQuizQuestion()">下一題 ➜</button></div>
+        </div>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      quizIdx = (quizIdx + 1) % quizQueue.length;
+      renderQuizQuestion();
+    }
+
+    function setGameSubMode(m) {
+      gameSubMode = m;
+      initMatchOrBlitz();
+    }
+
+    function initMatchOrBlitz() {
+      clearInterval(blitzTimer);
+      const area = document.getElementById('gameArea');
+      if (gameSubMode === 'pair') {
+        const pool = MATCH_PAIRS.filter(p => selectedUnits.has(p.unit));
+        const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+        const lefts = [...picked].sort(() => Math.random() - 0.5);
+        const rights = [...picked].sort(() => Math.random() - 0.5);
+        let selL = null, selR = null, matchedCount = 0;
+
+        area.innerHTML = `
+          <div style="margin-bottom:10px;font-size:0.88rem;color:var(--muted)">點選左邊的英文單字／片語，再點選右邊對應的中文解釋：</div>
+          <div class="match-grid">
+            <div class="match-col">${lefts.map(i => `<div class="match-item" data-side="L" data-id="${i.id}">${i.left}</div>`).join('')}</div>
+            <div class="match-col">${rights.map(i => `<div class="match-item" data-side="R" data-id="${i.id}">${i.right}</div>`).join('')}</div>
+          </div>
+        `;
+
+        area.querySelectorAll('.match-item').forEach(el => {
+          el.onclick = () => {
+            if (el.classList.contains('matched')) return;
+            const side = el.dataset.side;
+            area.querySelectorAll(`.match-item[data-side="${side}"]`).forEach(x => x.classList.remove('selected'));
+            el.classList.add('selected');
+            if (side === 'L') selL = el;
+            else selR = el;
+
+            if (selL && selR) {
+              if (selL.dataset.id === selR.dataset.id) {
+                selL.classList.remove('selected'); selR.classList.remove('selected');
+                selL.classList.add('matched'); selR.classList.add('matched');
+                matchedCount++;
+                selL = null; selR = null;
+                if (matchedCount === picked.length) {
+                  setTimeout(() => alert('🎉 全部配對成功！按「換一組題目」可繼續挑戰。'), 200);
+                }
+              } else {
+                const a = selL, b = selR;
+                a.classList.add('err'); b.classList.add('err');
+                selL = null; selR = null;
+                setTimeout(() => { a.classList.remove('err', 'selected'); b.classList.remove('err', 'selected'); }, 450);
+              }
+            }
+          };
+        });
+      } else {
+        const pool = QUESTION_BANK.filter(q => selectedUnits.has(q.unit) && q.type === 'choice');
+        let timeLeft = 60, blitzScore = 0;
+        const renderBlitzQ = () => {
+          if (!pool.length) {
+            area.innerHTML = '<div style="padding:20px;color:var(--muted)">請先勾選有選擇題的單元！</div>';
+            return;
+          }
+          const q = pool[Math.floor(Math.random() * pool.length)];
+          area.innerHTML = `
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-weight:800">
+              <span style="color:var(--amber)">⏱️ 剩餘時間：<span id="bTime">${timeLeft}</span> 秒</span>
+              <span style="color:var(--green)">⚡ 連續得分：<span id="bScore">${blitzScore}</span> 分</span>
+            </div>
+            <div class="quiz-question" style="margin-bottom:12px">${q.q}</div>
+            <div class="options-list">
+              ${q.opts.map((o, i) => `<button class="opt-btn" onclick="window._ansBlitz(${i === q.ans})">${o}</button>`).join('')}
+            </div>
+          `;
+        };
+        window._ansBlitz = (ok) => {
+          if (ok) blitzScore += 10;
+          else blitzScore = Math.max(0, blitzScore - 5);
+          renderBlitzQ();
+        };
+        renderBlitzQ();
+        blitzTimer = setInterval(() => {
+          timeLeft--;
+          const el = document.getElementById('bTime');
+          if (el) el.textContent = timeLeft;
+          if (timeLeft <= 0) {
+            clearInterval(blitzTimer);
+            area.innerHTML = `<div style="text-align:center;padding:24px"><h3>⏰ Time's up!</h3><p style="font-size:1.2rem;color:var(--green);font-weight:900">你的快問快答總分：${blitzScore} 分</p><button class="primary-btn" onclick="initMatchOrBlitz()">再玩一次</button></div>`;
+          }
+        }, 1000);
+      }
+    }
+
+    function refreshAllViews() {
+      renderUnitChips();
+      renderCards();
+      rebuildQuizQueue();
+      initMatchOrBlitz();
+    }
+
+    refreshAllViews();
+  </script>
+</body>
+</html>
